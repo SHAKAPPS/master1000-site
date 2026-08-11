@@ -102,53 +102,92 @@ function md2html(md) {
   return out.join('\n');
 }
 
-const CSS = `
-  :root { --bg:#0B0C13; --card:#12141F; --text:#F2F3F8; --muted:#9CA1BC; --lime:#9CD63E; --purple:#8B7CF6; --border:#23273A; }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { background:var(--bg); color:var(--text); font-family:'Outfit','Heebo',-apple-system,'Segoe UI',Roboto,sans-serif; line-height:1.7; }
-  .wrap { max-width:840px; margin:0 auto; padding:44px 22px 80px; }
-  nav { display:flex; align-items:center; gap:16px; margin-bottom:40px; flex-wrap:wrap; }
-  nav .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; color:var(--text); text-decoration:none; margin-inline-end:auto; }
-  nav a { color:var(--muted); text-decoration:none; font-weight:600; font-size:14px; }
-  nav a:hover, nav a.on, nav a:focus-visible { color:var(--lime); outline:none; }
-  a:focus-visible { outline:2px solid var(--lime); outline-offset:2px; border-radius:4px; }
-  .mark { width:34px; height:26px; background:var(--lime); border-radius:8px; position:relative; display:flex; align-items:center; justify-content:center; color:#12141F; font-weight:800; font-size:11px; }
-  .mark::after { content:''; position:absolute; inset-inline-start:5px; bottom:-6px; border:6px solid transparent; border-top-color:var(--lime); border-inline-start-color:var(--lime); }
-  h1 { font-size:29px; font-weight:800; letter-spacing:-.01em; margin:6px 0 14px; }
-  h2 { font-size:18px; font-weight:800; margin:32px 0 8px; color:var(--lime); }
-  h3 { font-size:15.5px; font-weight:800; margin:22px 0 6px; }
-  p { margin:10px 0; color:#D5D8E4; font-size:15px; }
-  ul, ol { margin:10px 0; padding-inline-start:24px; color:#D5D8E4; font-size:15px; }
-  li { margin:5px 0; }
-  a { color:var(--purple); }
-  strong { color:var(--text); }
-  .tablewrap { overflow-x:auto; margin:14px 0; border:1px solid var(--border); border-radius:12px; }
-  table { border-collapse:collapse; width:100%; min-width:560px; font-size:13.5px; }
-  th, td { text-align:start; padding:10px 12px; border-bottom:1px solid var(--border); color:#D5D8E4; vertical-align:top; }
-  th { color:var(--text); background:var(--card); font-weight:700; }
-  tr:last-child td { border-bottom:none; }
-  .langswitch { display:inline-block; margin-bottom:8px; font-weight:700; font-size:13px; }
-  footer { margin-top:56px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:12.5px; line-height:2; }
-  footer a { color:var(--muted); margin-inline-end:14px; }
-  footer a:hover { color:var(--lime); }
-  .hero { text-align:center; padding:40px 0 10px; }
-  .hero h1 { font-size:40px; }
-  .hero p { font-size:17px; color:var(--muted); max-width:460px; margin:14px auto; }
-  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:34px; }
-  .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:22px; text-decoration:none; transition:border-color .15s; }
-  .card:hover { border-color:var(--lime); }
-  .card h3 { color:var(--text); font-size:16px; font-weight:800; margin:0 0 6px; }
-  .card p { font-size:13px; margin:0; }
-`;
+// The page shell below is the LIVE design, lifted verbatim from the committed
+// HTML (commit b352fd1, "New marketing landing page + restyled legal pages").
+// That restyle was never folded back into this script, so running the old
+// generator silently downgraded the site: it stripped the sticky top nav from
+// every legal page and replaced the marketing landing page with a stub. Keep
+// these strings byte-identical to the published pages — the build is verified
+// by rebuilding from committed sources and asserting a zero diff.
+const CSS = {
+  en: `
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#0B0C13;color:#F2F3F8;font-family:'Outfit','Heebo',-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.7}
+  .topnav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(11,12,19,.72);border-bottom:1px solid rgba(35,39,58,.7)}
+  .topnav-in{max-width:760px;margin:0 auto;padding:15px 28px;display:flex;align-items:center;gap:11px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+  .brand span{font-weight:800;font-size:16px;color:#F2F3F8}
+  .navlinks{margin-left:auto;display:flex;gap:22px}
+  .navlinks a{color:#9CA1BC;text-decoration:none;font-weight:600;font-size:14px}
+  .navlinks a.on,.navlinks a:hover{color:#F2F3F8}
+  .wrap{max-width:760px;margin:0 auto;padding:56px 28px 90px}
+  a{color:#BFEF5A;text-decoration:none}a:hover{color:#8B7CF6}
+  a:focus-visible{outline:2px solid #BFEF5A;outline-offset:2px;border-radius:4px}
+  h1{font-weight:900;font-size:38px;letter-spacing:-.02em;margin:0 0 10px}
+  h2{font-weight:800;font-size:19px;letter-spacing:-.01em;margin:34px 0 10px;color:#F2F3F8}
+  h3{font-weight:800;font-size:15.5px;margin:22px 0 6px;color:#F2F3F8}
+  p{margin:0 0 12px;color:#9CA1BC;font-size:14.5px;font-weight:500;line-height:1.7}
+  ul,ol{margin:10px 0;padding-inline-start:22px;color:#9CA1BC;font-size:14.5px}
+  li{margin:6px 0;line-height:1.7}
+  strong{color:#F2F3F8;font-weight:700}
+  .tablewrap{overflow-x:auto;margin:14px 0;border:1px solid #23273A;border-radius:12px}
+  table{border-collapse:collapse;width:100%;min-width:560px;font-size:13px}
+  th,td{text-align:start;padding:10px 12px;border-bottom:1px solid #23273A;color:#9CA1BC;vertical-align:top}
+  th{color:#F2F3F8;background:#12141F;font-weight:700}
+  tr:last-child td{border-bottom:none}
+  .langswitch{display:inline-block;margin-bottom:8px;font-weight:700;font-size:13px}
+  footer{margin-top:44px;padding-top:22px;border-top:1px solid #1A1D2B;color:#6E7391;font-size:12.5px;line-height:2}
+  footer a{color:#9CA1BC;margin-inline-end:14px}
+  footer a:hover{color:#BFEF5A}
+`,
+  he: `
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#0B0C13;color:#F2F3F8;font-family:'Heebo','Outfit',-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.7}
+  .topnav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(11,12,19,.72);border-bottom:1px solid rgba(35,39,58,.7)}
+  .topnav-in{max-width:760px;margin:0 auto;padding:15px 28px;display:flex;align-items:center;gap:11px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+  .brand span{font-weight:800;font-size:16px;color:#F2F3F8}
+  .navlinks{margin-inline-start:auto;display:flex;gap:22px}
+  .navlinks a{color:#9CA1BC;text-decoration:none;font-weight:600;font-size:14px}
+  .navlinks a.on,.navlinks a:hover{color:#F2F3F8}
+  .wrap{max-width:760px;margin:0 auto;padding:56px 28px 90px}
+  a{color:#BFEF5A;text-decoration:none}a:hover{color:#8B7CF6}
+  a:focus-visible{outline:2px solid #BFEF5A;outline-offset:2px;border-radius:4px}
+  h1{font-weight:800;font-size:36px;letter-spacing:-.02em;margin:0 0 10px}
+  h2{font-weight:800;font-size:19px;letter-spacing:-.01em;margin:34px 0 10px;color:#F2F3F8}
+  h3{font-weight:800;font-size:15.5px;margin:22px 0 6px;color:#F2F3F8}
+  p{margin:0 0 12px;color:#9CA1BC;font-size:14.5px;font-weight:400;line-height:1.75}
+  ul,ol{margin:10px 0;padding-inline-start:22px;color:#9CA1BC;font-size:14.5px}
+  li{margin:6px 0;line-height:1.75}
+  strong{color:#F2F3F8;font-weight:700}
+  .tablewrap{overflow-x:auto;margin:14px 0;border:1px solid #23273A;border-radius:12px}
+  table{border-collapse:collapse;width:100%;min-width:560px;font-size:13px}
+  th,td{text-align:start;padding:10px 12px;border-bottom:1px solid #23273A;color:#9CA1BC;vertical-align:top}
+  th{color:#F2F3F8;background:#12141F;font-weight:700}
+  tr:last-child td{border-bottom:none}
+  .langswitch{display:inline-block;margin-bottom:8px;font-weight:700;font-size:13px}
+  footer{margin-top:44px;padding-top:22px;border-top:1px solid #1A1D2B;color:#6E7391;font-size:12.5px;line-height:2}
+  footer a{color:#9CA1BC;margin-inline-end:14px}
+  footer a:hover{color:#BFEF5A}
+`,
+};
+
+const BRAND_SVG = `<svg width="30" height="30" viewBox="0 0 68 68"><defs><linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D8FA82"></stop><stop offset=".6" stop-color="#BFEF5A"></stop><stop offset="1" stop-color="#9ED93B"></stop></linearGradient></defs><path d="M34 4 c17 0 28 10.5 28 26 c0 15.5 -11 26 -28 26 h-8 l-11.5 9.8 q-2.8 2.4 -2.8 -1.2 v-13.4 c-6 -4.8 -9.7 -12 -9.7 -21.2 c0 -15.5 11 -26 32 -26 z" fill="url(#pl)"></path><text x="33" y="40" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="900" font-size="26" letter-spacing="-1.2" fill="#12141F">1K</text><circle cx="57" cy="9" r="6.5" fill="#8B7CF6"></circle><circle cx="57" cy="9" r="2.2" fill="#F2F3F8"></circle></svg>`;
+
+const on = (active, id) => (active === id ? ' class="on"' : '');
+const NAV = {
+  en: (a) => `<a href="/privacy"${on(a, 'privacy')}>Privacy</a><a href="/terms"${on(a, 'terms')}>Terms</a><a href="/support.html"${on(a, 'support')}>Support</a>`,
+  he: (a) => `<a href="/he/privacy"${on(a, 'privacy')}>פרטיות</a><a href="/he/terms"${on(a, 'terms')}>תנאים</a>`,
+};
 
 const FOOTER_LINKS = `
   <a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="/he/privacy">מדיניות פרטיות</a><a href="/he/terms">תנאי שימוש</a><a href="/support.html">Support</a>
   <br>© ${new Date().getFullYear()} Shaked Yizhak (Master 1000) · <a href="mailto:Shaked54321@gmail.com">Shaked54321@gmail.com</a>`;
 
 function page({ title, desc, lang, dir, canonical, active, langSwitch, body }) {
-  const fonts = lang === 'he'
-    ? 'family=Heebo:wght@400;600;800&family=Outfit:wght@400;600;800'
-    : 'family=Outfit:wght@400;600;800';
+  const fonts = lang === "he"
+    ? "family=Heebo:wght@400;600;800&family=Outfit:wght@400;600;800"
+    : "family=Outfit:wght@400;600;800";
   return `<!doctype html>
 <html lang="${lang}" dir="${dir}">
 <head>
@@ -159,17 +198,18 @@ function page({ title, desc, lang, dir, canonical, active, langSwitch, body }) {
 <link rel="canonical" href="${canonical}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?${fonts}&display=swap" rel="stylesheet">
-<style>${CSS}</style>
+<style>${CSS[lang] ?? CSS.en}</style>
 </head>
 <body>
+<div class="topnav"><div class="topnav-in">
+  <a class="brand" href="/">
+    ${BRAND_SVG}
+    <span>Master <span style="color:#BFEF5A">1000</span></span>
+  </a>
+  <div class="navlinks">${(NAV[lang] ?? NAV.en)(active)}</div>
+</div></div>
 <div class="wrap">
-<nav>
-  <a class="brand" href="/"><span class="mark">1000</span> Master 1000</a>
-  <a href="/privacy"${active === 'privacy' ? ' class="on"' : ''}>Privacy</a>
-  <a href="/terms"${active === 'terms' ? ' class="on"' : ''}>Terms</a>
-  <a href="/support.html"${active === 'support' ? ' class="on"' : ''}>Support</a>
-</nav>
-${langSwitch ? `<a class="langswitch" href="${langSwitch.href}" lang="${langSwitch.lang}" dir="${langSwitch.dir}">${langSwitch.label}</a>` : ''}
+${langSwitch ? `<a class="langswitch" href="${langSwitch.href}" lang="${langSwitch.lang}" dir="${langSwitch.dir}">${langSwitch.label}</a>` : ""}
 ${body}
 <footer>${FOOTER_LINKS}</footer>
 </div>
@@ -231,11 +271,12 @@ const home = `
   <a class="card" href="/terms"><h3>Terms of Use</h3><p>The rules of the service and your subscription.</p></a>
   <a class="card" href="/support.html"><h3>Support</h3><p>We answer fast.</p></a>
 </div>`;
-write('index.html', page({
-  title: 'Master 1000 — Learn any language, fast!', desc: 'Master the 1,000 sentences natives actually use. Free to start.',
-  lang: 'en', dir: 'ltr', canonical: `${SITE}/`, active: 'home', body: home,
-}));
-written.push('index.html');
+// index.html is NOT generated. The published landing page is a hand-built
+// marketing page (animated hero, OG tags, responsive breakpoints) that this
+// script never produced — running the old generator replaced it with the stub
+// above and silently destroyed it. The stub is kept only as the reference for
+// what a generated homepage would contain; edit index.html directly instead.
+void home;
 
 const support = `
 <h1>Support</h1>

@@ -9,57 +9,50 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#0B0C13; --card:#12141F; --text:#F2F3F8; --muted:#9CA1BC; --lime:#9CD63E; --purple:#8B7CF6; --border:#23273A; }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { background:var(--bg); color:var(--text); font-family:'Outfit','Heebo',-apple-system,'Segoe UI',Roboto,sans-serif; line-height:1.7; }
-  .wrap { max-width:840px; margin:0 auto; padding:44px 22px 80px; }
-  nav { display:flex; align-items:center; gap:16px; margin-bottom:40px; flex-wrap:wrap; }
-  nav .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; color:var(--text); text-decoration:none; margin-inline-end:auto; }
-  nav a { color:var(--muted); text-decoration:none; font-weight:600; font-size:14px; }
-  nav a:hover, nav a.on, nav a:focus-visible { color:var(--lime); outline:none; }
-  a:focus-visible { outline:2px solid var(--lime); outline-offset:2px; border-radius:4px; }
-  .mark { width:34px; height:26px; background:var(--lime); border-radius:8px; position:relative; display:flex; align-items:center; justify-content:center; color:#12141F; font-weight:800; font-size:11px; }
-  .mark::after { content:''; position:absolute; inset-inline-start:5px; bottom:-6px; border:6px solid transparent; border-top-color:var(--lime); border-inline-start-color:var(--lime); }
-  h1 { font-size:29px; font-weight:800; letter-spacing:-.01em; margin:6px 0 14px; }
-  h2 { font-size:18px; font-weight:800; margin:32px 0 8px; color:var(--lime); }
-  h3 { font-size:15.5px; font-weight:800; margin:22px 0 6px; }
-  p { margin:10px 0; color:#D5D8E4; font-size:15px; }
-  ul, ol { margin:10px 0; padding-inline-start:24px; color:#D5D8E4; font-size:15px; }
-  li { margin:5px 0; }
-  a { color:var(--purple); }
-  strong { color:var(--text); }
-  .tablewrap { overflow-x:auto; margin:14px 0; border:1px solid var(--border); border-radius:12px; }
-  table { border-collapse:collapse; width:100%; min-width:560px; font-size:13.5px; }
-  th, td { text-align:start; padding:10px 12px; border-bottom:1px solid var(--border); color:#D5D8E4; vertical-align:top; }
-  th { color:var(--text); background:var(--card); font-weight:700; }
-  tr:last-child td { border-bottom:none; }
-  .langswitch { display:inline-block; margin-bottom:8px; font-weight:700; font-size:13px; }
-  footer { margin-top:56px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:12.5px; line-height:2; }
-  footer a { color:var(--muted); margin-inline-end:14px; }
-  footer a:hover { color:var(--lime); }
-  .hero { text-align:center; padding:40px 0 10px; }
-  .hero h1 { font-size:40px; }
-  .hero p { font-size:17px; color:var(--muted); max-width:460px; margin:14px auto; }
-  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:34px; }
-  .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:22px; text-decoration:none; transition:border-color .15s; }
-  .card:hover { border-color:var(--lime); }
-  .card h3 { color:var(--text); font-size:16px; font-weight:800; margin:0 0 6px; }
-  .card p { font-size:13px; margin:0; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#0B0C13;color:#F2F3F8;font-family:'Outfit','Heebo',-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.7}
+  .topnav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(11,12,19,.72);border-bottom:1px solid rgba(35,39,58,.7)}
+  .topnav-in{max-width:760px;margin:0 auto;padding:15px 28px;display:flex;align-items:center;gap:11px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+  .brand span{font-weight:800;font-size:16px;color:#F2F3F8}
+  .navlinks{margin-left:auto;display:flex;gap:22px}
+  .navlinks a{color:#9CA1BC;text-decoration:none;font-weight:600;font-size:14px}
+  .navlinks a.on,.navlinks a:hover{color:#F2F3F8}
+  .wrap{max-width:760px;margin:0 auto;padding:56px 28px 90px}
+  a{color:#BFEF5A;text-decoration:none}a:hover{color:#8B7CF6}
+  a:focus-visible{outline:2px solid #BFEF5A;outline-offset:2px;border-radius:4px}
+  h1{font-weight:900;font-size:38px;letter-spacing:-.02em;margin:0 0 10px}
+  h2{font-weight:800;font-size:19px;letter-spacing:-.01em;margin:34px 0 10px;color:#F2F3F8}
+  h3{font-weight:800;font-size:15.5px;margin:22px 0 6px;color:#F2F3F8}
+  p{margin:0 0 12px;color:#9CA1BC;font-size:14.5px;font-weight:500;line-height:1.7}
+  ul,ol{margin:10px 0;padding-inline-start:22px;color:#9CA1BC;font-size:14.5px}
+  li{margin:6px 0;line-height:1.7}
+  strong{color:#F2F3F8;font-weight:700}
+  .tablewrap{overflow-x:auto;margin:14px 0;border:1px solid #23273A;border-radius:12px}
+  table{border-collapse:collapse;width:100%;min-width:560px;font-size:13px}
+  th,td{text-align:start;padding:10px 12px;border-bottom:1px solid #23273A;color:#9CA1BC;vertical-align:top}
+  th{color:#F2F3F8;background:#12141F;font-weight:700}
+  tr:last-child td{border-bottom:none}
+  .langswitch{display:inline-block;margin-bottom:8px;font-weight:700;font-size:13px}
+  footer{margin-top:44px;padding-top:22px;border-top:1px solid #1A1D2B;color:#6E7391;font-size:12.5px;line-height:2}
+  footer a{color:#9CA1BC;margin-inline-end:14px}
+  footer a:hover{color:#BFEF5A}
 </style>
 </head>
 <body>
+<div class="topnav"><div class="topnav-in">
+  <a class="brand" href="/">
+    <svg width="30" height="30" viewBox="0 0 68 68"><defs><linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D8FA82"></stop><stop offset=".6" stop-color="#BFEF5A"></stop><stop offset="1" stop-color="#9ED93B"></stop></linearGradient></defs><path d="M34 4 c17 0 28 10.5 28 26 c0 15.5 -11 26 -28 26 h-8 l-11.5 9.8 q-2.8 2.4 -2.8 -1.2 v-13.4 c-6 -4.8 -9.7 -12 -9.7 -21.2 c0 -15.5 11 -26 32 -26 z" fill="url(#pl)"></path><text x="33" y="40" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="900" font-size="26" letter-spacing="-1.2" fill="#12141F">1K</text><circle cx="57" cy="9" r="6.5" fill="#8B7CF6"></circle><circle cx="57" cy="9" r="2.2" fill="#F2F3F8"></circle></svg>
+    <span>Master <span style="color:#BFEF5A">1000</span></span>
+  </a>
+  <div class="navlinks"><a href="/privacy" class="on">Privacy</a><a href="/terms">Terms</a><a href="/support.html">Support</a></div>
+</div></div>
 <div class="wrap">
-<nav>
-  <a class="brand" href="/"><span class="mark">1000</span> Master 1000</a>
-  <a href="/privacy" class="on">Privacy</a>
-  <a href="/terms">Terms</a>
-  <a href="/support.html">Support</a>
-</nav>
 <a class="langswitch" href="/he/privacy" lang="he" dir="rtl">עברית ←</a>
 <h1>Privacy Policy — Master 1000</h1>
-<p><strong>Effective date and last updated:</strong> July 13, 2026</p>
+<p><strong>Effective date and last updated:</strong> August 11, 2026</p>
 <p>This Privacy Policy explains how <strong>Master 1000 — Learn any language, fast!</strong> (“<strong>Master 1000</strong>,” the “<strong>App</strong>,” “<strong>we</strong>,” “<strong>us</strong>,” or “<strong>our</strong>”) collects, uses, stores, discloses, and protects personal information when you use our mobile application, website, support channels, and related services (collectively, the “<strong>Services</strong>”).</p>
-<p>Master 1000 is operated by <strong>Shaked Yizhak</strong>, an Israeli entity operated by <strong>Shaked Yizhak</strong>.</p>
+<p>Master 1000 is operated by <strong>Shaked Yizhak</strong>, an Israeli sole trader trading as Master 1000.</p>
 <p><strong>Controller / business contact details</strong></p>
 <ul>
 <li>Legal name: Shaked Yizhak</li>
@@ -90,8 +83,8 @@
 <li>We do <strong>not</strong> share personal information for cross-context behavioral advertising.</li>
 <li>We do <strong>not</strong> track your activity across unrelated apps or websites.</li>
 <li>We do <strong>not</strong> collect precise location, contacts, photo library contents, or camera images.</li>
-<li>Speak mode is designed to process speech recognition on the device. We do not store or upload raw microphone audio.</li>
-<li>Guest learning records are stored locally on the device rather than in our cloud account database.</li>
+<li>When Speak mode is used online, a short recording is sent securely through our Supabase Edge Function to Microsoft Azure AI Speech in the European Union or OpenAI in the United States, depending on the language and scoring mode, for transcription and/or pronunciation assessment. The audio recording is not retained after the request. When offline speech processing is available, the App falls back to Apple’s on-device Speech framework and the audio does not leave the device.</li>
+<li>Guest mode uses an anonymous Supabase authentication account. Core guest learning progress remains on the device, while server-backed features such as online Speak mode and first-party analytics, if enabled, may process information server-side as described in this Policy.</li>
 <li>Registered-user learning records are stored in the cloud so progress can be synchronized and restored.</li>
 <li>Push notifications are optional and may be disabled at any time.</li>
 </ul>
@@ -109,7 +102,7 @@
 <li>account status and preferences; and</li>
 <li>information needed to maintain login sessions and protect the account.</li>
 </ul>
-<p>If you register with email, authentication credentials are handled through our authentication provider. We do not need access to your plain-text password.</p>
+<p>Registered accounts are created using Sign in with Apple or Google Sign-In. Guest mode uses an anonymous authentication account as described in Section 3.3.</p>
 <h3>3.2 Sign in with Apple and Google Sign-In</h3>
 <p>When you choose Sign in with Apple or Google Sign-In, the provider may send us information permitted by you and needed to create or authenticate your account, such as:</p>
 <ul>
@@ -120,14 +113,11 @@
 </ul>
 <p>Apple and Google process information under their own privacy terms. We use the information received for authentication, account security, and account linking, and not for advertising.</p>
 <h3>3.3 Guest mode</h3>
-<p>You may use available guest functionality without creating a cloud account. In guest mode:</p>
-<ul>
-<li>learning progress, responses, mastery scores, review schedules, XP, goals, and similar learning records are intended to remain locally on the device;</li>
-<li>guest learning records are not synchronized to our user-account database;</li>
-<li>uninstalling the App, clearing App data, changing devices, or losing the device may permanently erase guest records; and</li>
-<li>if you later create or connect an account, the App may offer to migrate selected local records to the cloud, subject to a clear user action.</li>
-</ul>
-<p>Guest mode does not necessarily prevent limited technical processing by Apple, the App Store, RevenueCat, push-notification infrastructure, or privacy-preserving crash/analytics tools when those features are used. Purchases, restore-purchase actions, crash reports, and push tokens may be processed as described below.</p>
+<p>When you use Master 1000 as a guest, the App creates an anonymous Supabase authentication account so that server-backed features can operate without requiring your name or email address.</p>
+<p>Core guest learning progress is stored locally on the device and is not synchronized to the registered-account learning tables.</p>
+<p>If a guest uses online Speak mode, we may process and store speaking-attempt records and technical or rate-limit records linked to the anonymous user ID, as described in Section 3.5.</p>
+<p>If first-party analytics is enabled, analytics events may also be sent to Supabase with a generated device identifier. The analytics user ID may be null for guest activity.</p>
+<p>Local guest information may be removed when App data is cleared or the App is reset or uninstalled. Server-side information associated with an anonymous guest account can be deleted through the deletion mechanisms described in Section 11.</p>
 <h3>3.4 Learning and performance information</h3>
 <p>For registered users, we may collect and store:</p>
 <ul>
@@ -148,18 +138,39 @@
 <p>We use this information to provide lessons, personalize review timing, calculate progress, generate statistics and certificates, and estimate course completion.</p>
 <p>Certificates are internal learning milestones only. They are not government-issued, academic, professional, immigration, employment, or regulated-language certificates.</p>
 <h3>3.5 Speak mode, microphone, and speech recognition</h3>
-<p>Speak mode requires microphone permission. When you activate it:</p>
+<p>Speak mode allows you to practise a sentence by recording a short voice clip.</p>
+<p>When you use Speak mode online:</p>
 <ol>
-<li>the microphone captures your voice temporarily;</li>
-<li>the App is designed to request <strong>on-device speech recognition</strong> through Apple’s Speech framework;</li>
-<li>the temporary audio is used to generate recognized text;</li>
-<li>the App compares the recognized text with the exercise and calculates a result or score; and</li>
-<li>only the resulting text, score, and related learning metadata may be saved.</li>
+<li>the App temporarily records a short clip through your device microphone;</li>
+<li>the recording is transmitted over HTTPS to our Supabase Edge Function;</li>
+<li>depending on the language and scoring mode, the recording is sent to either:</li>
 </ol>
-<p>We do <strong>not</strong> intentionally upload raw speech audio to our servers, add it to your cloud account, or retain it as an audio recording.</p>
-<p>On-device speech recognition depends on the device, operating-system version, language, downloaded language assets, and Apple’s technical support. The App should disable or limit Speak mode where on-device recognition is unavailable rather than silently sending audio to a cloud recognition provider. This statement must match the released implementation.</p>
-<p>We do not use voice recordings to identify you, create a voiceprint, perform biometric identification, train a voice model, or advertise to you.</p>
-<p>Apple may process operating-system permissions and on-device framework activity under Apple’s own terms. Text-to-Speech playback uses system or licensed voice technologies and is separate from recording your voice.</p>
+<p>   - Microsoft Azure AI Speech, using the Germany West Central region in the European Union, for speech recognition and pronunciation assessment where supported; or</p>
+<p>   - OpenAI, using the whisper-1 speech-to-text service in the United States, for speech transcription where Azure pronunciation assessment is not used;</p>
+<ol>
+<li>the processor returns a transcript and, where applicable, pronunciation and per-word scoring information; and</li>
+<li>Master 1000 stores the resulting speaking-attempt information described below.</li>
+</ol>
+<p>The audio recording itself is processed only for the request and is not written by Master 1000 to a database or storage bucket. We do not retain the recording after processing.</p>
+<p>For each online Speak attempt, we may store a speaking-attempt record linked to your registered or anonymous user ID. Depending on the provider and result, the record may include:</p>
+<ul>
+<li>the language and sentence practised;</li>
+<li>provider, mode, locale and request status;</li>
+<li>recording duration and billable audio duration;</li>
+<li>the resulting transcript;</li>
+<li>accuracy, pronunciation, fluency, completeness and prosody scores;</li>
+<li>per-word pronunciation or accuracy information;</li>
+<li>our App score and pass/fail result;</li>
+<li>provider request identifiers;</li>
+<li>error and technical-failure information;</li>
+<li>technical audio diagnostics returned by the provider, such as sample rate, channel count and loudness measurements; and</li>
+<li>request or cost-related metadata.</li>
+</ul>
+<p>We may also store daily provider-usage information linked to your user ID, including the provider used, request count, processed audio seconds, estimated processing cost and technical-failure count. We use these records for rate limiting, service integrity, abuse prevention, troubleshooting and cost control.</p>
+<p>When compatible offline speech recognition is available, the App may fall back to Apple’s on-device Speech framework. In that case, the recording does not leave the device.</p>
+<p>We do not create voiceprints, speaker embeddings or reusable biometric templates, and we do not use speech recordings or speech characteristics to identify, authenticate or uniquely distinguish a person.</p>
+<p>We do not use Speak-mode audio for advertising or model training.</p>
+<p>Microphone permission may be denied or revoked through your device settings. If microphone access is denied, Speak mode may not function, but other available learning features can still be used.</p>
 <h3>3.6 Subscription and purchase information</h3>
 <p>Purchases are processed through Apple’s in-app purchase system and associated with your Apple ID. We do not receive your full payment-card number.</p>
 <p>We and our subscription-management provider, RevenueCat, may receive:</p>
@@ -179,24 +190,30 @@
 <ul>
 <li>a device push token;</li>
 <li>notification permission status;</li>
-<li>selected reminder preferences;</li>
-<li>preferred practice time or frequency; and</li>
-<li>delivery and interaction events where available.</li>
+<li>reminder preferences;</li>
+<li>locally or server-managed notification scheduling information; and</li>
+<li>notification-open events where available.</li>
 </ul>
-<p>We use push notifications for optional practice reminders, streak reminders, course-progress messages, and important service notices. You can disable notifications in the App or device settings. Disabling promotional or reminder notifications does not prevent strictly necessary account, security, or legal communications sent by email where permitted.</p>
-<h3>3.8 Device, diagnostics, analytics, and security information</h3>
-<p>We may collect limited technical information needed to operate, secure, and improve the Services, such as:</p>
+<p>We currently use push notifications for optional daily practice reminders and for one reminder relating to the end of an eligible free trial.</p>
+<p>You can disable notifications at any time through the App or your device settings.</p>
+<h3>3.8 First-party analytics, diagnostics, and security information</h3>
+<p>If first-party analytics is enabled, the App sends analytics events to our own Supabase database.</p>
+<p>These records may include:</p>
 <ul>
-<li>App version, operating-system version, device model, and language;</li>
-<li>time zone or coarse locale derived from system settings, not precise GPS location;</li>
-<li>session events, screen or feature interactions, and performance measurements;</li>
-<li>crash logs, error codes, diagnostic traces, and network status;</li>
-<li>pseudonymous installation, device, or session identifiers;</li>
-<li>IP address as temporarily processed by hosting, security, or networking providers;</li>
-<li>authentication, abuse-prevention, and security logs; and</li>
-<li>consent and privacy-choice records.</li>
+<li>a generated per-install device identifier;</li>
+<li>a user ID for signed-in users, where applicable;</li>
+<li>event name;</li>
+<li>selected language;</li>
+<li>App version;</li>
+<li>timestamp; and</li>
+<li>event properties such as lesson mode, question counts, duration, correct and incorrect answer counts and the reason for an event.</li>
 </ul>
-<p>Analytics and crash tools must be configured to avoid advertising use, cross-app tracking, and unnecessary direct identifiers. The App currently uses no third-party analytics or crash-reporting tools; this section will be updated before any such tool is introduced.</p>
+<p>Events currently include App open and close, lesson start, lesson finish, lesson abandonment, hint use, recall-item results and notification opens.</p>
+<p>We use this information to understand how the App is used, evaluate functionality and improve the Services.</p>
+<p>We do not send these analytics events to a third-party advertising or analytics provider, and we do not use them for advertising or cross-app tracking.</p>
+<p>You can disable first-party analytics at any time in Settings. After analytics is disabled, new analytics events will not be uploaded. Events generated while offline may be buffered locally and uploaded when connectivity returns if analytics remains enabled.</p>
+<p>We may also process authentication and security records and the technical or error information described in Section 3.5 as necessary to operate, troubleshoot and protect the Services.</p>
+<p>We do not use a third-party crash-reporting SDK.</p>
 <h3>3.9 Customer support and communications</h3>
 <p>If you contact us, we may collect:</p>
 <ul>
@@ -216,12 +233,16 @@
 <li>health, medical, financial-account, or government-ID information;</li>
 <li>advertising identifiers for behavioral advertising;</li>
 <li>browsing activity across unrelated services;</li>
-<li>raw voice recordings;</li>
+<li>retained raw voice recordings after the transient processing described in Section 3.5;</li>
 <li>voiceprints or biometric identifiers;</li>
 <li>racial or ethnic origin, religion, political opinions, union membership, sex life, or sexual orientation; or</li>
 <li>content from private communications unrelated to a support request.</li>
 </ul>
 <p>If a future feature requires a new category of information, we will provide notice and obtain permission where required before collection.</p>
+<h3>3.11 Whether you must provide information</h3>
+<p>Unless we expressly state otherwise, you are not legally required to provide personal information to Master 1000, and providing it is voluntary.</p>
+<p>Some information is necessary to use particular features. For example, authentication information is necessary to use a linked Apple or Google account, microphone input is necessary to use online Speak mode, and a push-notification token is necessary to receive reminders.</p>
+<p>If you choose not to provide information required for a particular feature, we may be unable to provide that feature, but other available parts of the Services may remain usable.</p>
 <h2>4. Sources of information</h2>
 <p>We obtain information:</p>
 <ul>
@@ -237,40 +258,43 @@
 <p>Where GDPR or UK GDPR applies, we rely on the following legal bases:</p>
 <div class="tablewrap"><table>
 <thead><tr><th>Purpose</th><th>Typical information</th><th>Legal basis</th></tr></thead><tbody>
-<tr><td>Create and administer an account</td><td>Name, email, login identifiers, preferences</td><td>Performance of a contract; steps requested before entering a contract</td></tr>
+<tr><td>Create and administer an account</td><td>Name, email, login identifiers, anonymous or registered user identifier and preferences</td><td>Performance of a contract; steps requested before entering a contract</td></tr>
 <tr><td>Deliver lessons and synchronize progress</td><td>Learning records, language selections, progress, Smart Recall schedule</td><td>Performance of a contract</td></tr>
-<tr><td>Operate Speak mode</td><td>Temporary microphone input, recognized text, score</td><td>Performance of a contract; consent/permission for microphone access where required</td></tr>
-<tr><td>Personalize Smart Recall and forecasts</td><td>Answers, mastery, timing, error patterns, progress</td><td>Performance of a contract; legitimate interests in effective product functionality</td></tr>
+<tr><td>Provide online Speak mode</td><td>Temporary microphone audio, transcript, pronunciation and scoring results and speaking-attempt metadata</td><td>Performance of our contract with you where the processing is necessary to provide the Speak feature you request. Device-level microphone permission and any separate permission required by an app-platform rule are obtained separately and are not themselves the GDPR legal basis for this processing</td></tr>
+<tr><td>Personalize Smart Recall and learning forecasts</td><td>Answers, mastery, timing, error patterns and progress</td><td>Performance of a contract; legitimate interests in effective product functionality</td></tr>
+<tr><td>Operate, secure and control use of speech-processing services</td><td>Provider usage records, request counts, processed audio duration, errors and technical records</td><td>Legitimate interests in service integrity, abuse prevention, troubleshooting, security and cost control</td></tr>
 <tr><td>Process and restore purchases</td><td>Receipt, product, entitlement and status</td><td>Performance of a contract; legal obligations; legitimate interests in fraud prevention</td></tr>
-<tr><td>Send optional reminders</td><td>Push token, preferences, delivery status</td><td>Consent</td></tr>
-<tr><td>Provide support</td><td>Contact details, messages, troubleshooting data</td><td>Performance of a contract; legitimate interests in customer service</td></tr>
-<tr><td>Protect the Services</td><td>Security logs, IP, device/session data, abuse signals</td><td>Legitimate interests in security, fraud prevention, and service integrity; legal obligations</td></tr>
-<tr><td>Improve reliability and usability</td><td>Aggregated or pseudonymous usage, crash and performance data</td><td>Legitimate interests; consent where local law requires</td></tr>
-<tr><td>Comply with law and enforce rights</td><td>Account, transaction, support, security records</td><td>Legal obligation; legitimate interests in legal claims and compliance</td></tr>
-<tr><td>Send material service or legal notices</td><td>Email, account status</td><td>Performance of a contract; legal obligation; legitimate interests</td></tr>
+<tr><td>Send optional reminders</td><td>Push token and reminder preferences</td><td>Consent</td></tr>
+<tr><td>Understand product usage and improve the Services</td><td>First-party analytics events, generated device ID, user ID where applicable and product-interaction properties</td><td>Our legitimate interests in understanding feature usage and improving the Services, subject to necessity and balancing against your rights and interests. You may object to this processing by disabling analytics in Settings. Consent is used instead where applicable law requires consent</td></tr>
+<tr><td>Provide support</td><td>Contact details, messages and troubleshooting data</td><td>Performance of a contract; legitimate interests in customer service</td></tr>
+<tr><td>Protect the Services</td><td>Security logs, IP address where technically processed, identifiers and abuse signals</td><td>Legitimate interests in security, fraud prevention and service integrity; legal obligations</td></tr>
+<tr><td>Comply with law and enforce rights</td><td>Account, transaction, support and security records</td><td>Legal obligation; legitimate interests in legal claims and compliance</td></tr>
+<tr><td>Send material service or legal notices</td><td>Email address and account status</td><td>Performance of a contract; legal obligation; legitimate interests</td></tr>
 </tbody></table></div>
-<p>Our legitimate interests include keeping the App secure, preventing abuse, understanding feature performance, fixing errors, providing support, and improving the educational experience. We consider the impact on users and apply data-minimization and opt-out controls where appropriate.</p>
-<p>Where we rely on consent, you may withdraw it at any time. Withdrawal does not affect processing already lawfully completed. Some features, such as Speak mode or push reminders, cannot function without the relevant permission.</p>
+<p>Our legitimate interests include keeping the App secure, preventing abuse, understanding feature performance, fixing errors, providing support and improving the educational experience. We consider the impact on users and apply data-minimization and opt-out controls where appropriate.</p>
+<p>Where we rely on consent, you may withdraw it at any time. Withdrawal does not affect processing already lawfully completed.</p>
 <h2>6. Smart Recall, forecasts, and automated processing</h2>
 <p>Smart Recall uses learning data to schedule reviews and estimate mastery. The App may also calculate a projected completion date based on your pace and stated goals.</p>
 <p>These outputs are educational recommendations and estimates. They do not make decisions that produce legal, employment, credit, insurance, immigration, healthcare, educational-admission, or similarly significant effects. You may continue learning even if a forecast is inaccurate, and you can change your daily goals and practice patterns.</p>
-<h2>7. AI-assisted lesson content</h2>
-<p>Some lesson material may be drafted or translated with the assistance of artificial-intelligence tools and then reviewed by our content team. AI-assisted content may still contain errors, unnatural phrasing, regional differences, or disputed translations.</p>
-<p>Ordinary use of published lessons does not require sending your personal learning records or microphone audio to a generative-AI provider. If we later introduce a feature that sends personal information to an AI provider, we will disclose the provider, purpose, information involved, and relevant choices before or when the feature is activated.</p>
+<h2>7. AI-assisted lesson content and speech processing</h2>
+<p>Some lesson material may be drafted, translated, edited or quality-checked with the assistance of artificial-intelligence tools and then reviewed by our content team.</p>
+<p>AI-assisted lesson-content creation is separate from Speak mode.</p>
+<p>When you use Speak mode online, microphone audio may be sent to Microsoft Azure AI Speech or OpenAI as described in Sections 3.5 and 8.1.</p>
+<p>We do not send Speak-mode audio to either provider for advertising, voice identification or model training.</p>
 <h2>8. How we disclose information</h2>
 <p>We disclose personal information only as reasonably necessary for the following purposes.</p>
 <h3>8.1 Service providers and processors</h3>
 <div class="tablewrap"><table>
-<thead><tr><th>Provider or category</th><th>Function</th><th>Information typically involved</th></tr></thead><tbody>
-<tr><td>Supabase</td><td>Database, authentication, hosting, storage, synchronization, security</td><td>Account details, learning records, identifiers, logs, support-related technical data</td></tr>
-<tr><td>RevenueCat</td><td>Subscription status, receipt validation, entitlement management, purchase restoration</td><td>App-user identifier, receipt/transaction data, product and subscription status</td></tr>
-<tr><td>Apple</td><td>App distribution, Apple ID payment, Sign in with Apple, push notifications, system permissions, on-device speech and TTS frameworks</td><td>Apple-controlled account/payment data, receipts, push tokens, permission and framework activity</td></tr>
-<tr><td>Google</td><td>Google Sign-In, when selected</td><td>Google account identifier, name/email as authorized, authentication assertions</td></tr>
-<tr><td>None currently in use (no analytics provider)</td><td>Privacy-preserving product analytics</td><td>Pseudonymous usage and device/app data</td></tr>
-<tr><td>None currently in use (no crash-reporting provider)</td><td>Crash and reliability diagnostics</td><td>Crash traces, device/app data, pseudonymous identifiers</td></tr>
-<tr><td>Hosting, security, email, and support vendors</td><td>Infrastructure, delivery, security, support</td><td>Limited account, technical, and communication data necessary for the service</td></tr>
+<thead><tr><th>Provider</th><th>What we use it for</th><th>Personal information involved</th><th>Main processing location</th></tr></thead><tbody>
+<tr><td>Supabase</td><td>Authentication, PostgreSQL database, Edge Functions and first-party analytics</td><td>Account identifiers, profile information, learning data, speaking results and metadata, analytics events and technical records</td><td>European Union; our project is configured in eu-central-1</td></tr>
+<tr><td>RevenueCat</td><td>Subscription entitlement and purchase-status management</td><td>App user identifier, receipt and purchase information, entitlement and subscription status</td><td>As described by RevenueCat’s applicable terms and privacy documentation</td></tr>
+<tr><td>Apple</td><td>Sign in with Apple, App Store billing, push-notification infrastructure and on-device speech/TTS functions</td><td>Apple account information authorized by you, purchase information and push tokens, as applicable</td><td>Under Apple’s applicable terms and privacy documentation</td></tr>
+<tr><td>Google</td><td>Google Sign-In</td><td>Google identifier, name and email address authorized by you</td><td>Under Google’s applicable terms and privacy documentation</td></tr>
+<tr><td>Microsoft Azure AI Speech</td><td>Online speech-to-text and pronunciation assessment for supported languages</td><td>Short transient voice recording, language/locale and request information; Azure returns transcript and pronunciation/scoring information</td><td>Germany West Central, European Union</td></tr>
+<tr><td>OpenAI</td><td>Online speech-to-text fallback using whisper-1</td><td>Short transient voice recording and related language/request information; OpenAI returns a transcript</td><td>United States</td></tr>
 </tbody></table></div>
-<p>Providers are required by contract or applicable law to protect information and process it only for authorized purposes. Some providers also process certain data as independent controllers under their own terms.</p>
+<p>We require processors acting on our instructions to protect personal information and process it only for authorized purposes, subject to applicable contractual and legal requirements.</p>
+<p>Some providers, including Apple or Google for certain activities, may process information as independent controllers under their own terms.</p>
 <h3>8.2 Legal, safety, and rights-protection disclosures</h3>
 <p>We may disclose information where reasonably necessary to:</p>
 <ul>
@@ -287,49 +311,44 @@
 <p>We do not sell personal information for money or other valuable consideration as those concepts are defined by applicable privacy law. We do not share personal information for cross-context behavioral advertising, and we do not use third-party advertising SDKs.</p>
 <p>Because we do not sell or share personal information for those purposes, we do not currently provide a “Do Not Sell or Share My Personal Information” link. If our practices change, we will update this Policy and provide legally required controls before beginning the new practice.</p>
 <h2>9. International data transfers</h2>
-<p>We are based in Israel and serve users globally. Information may be processed in Israel and in countries where our providers or their subprocessors operate. Supabase project data may be hosted in the region selected for the project, while support, security, content-delivery, or subprocessor operations may occur elsewhere.</p>
-<p>Where personal information is transferred from the European Economic Area, United Kingdom, Switzerland, Israel, or another jurisdiction that restricts international transfers, we use or require an appropriate transfer mechanism where legally required, such as:</p>
-<ul>
-<li>an adequacy decision;</li>
-<li>the European Commission’s Standard Contractual Clauses;</li>
-<li>the UK International Data Transfer Addendum or International Data Transfer Agreement;</li>
-<li>contractual commitments required by Israeli data-transfer rules;</li>
-<li>transfer-risk assessments and supplementary technical or organizational measures; or</li>
-<li>another lawful derogation or mechanism.</li>
-</ul>
-<p>You may contact us for more information about applicable transfer safeguards, subject to confidentiality and security limitations.</p>
+<p>We are based in Israel and serve users globally. Personal information may therefore be processed in Israel and in countries where our providers or their subprocessors operate.</p>
+<p>Our primary Supabase project is configured in the European Union in eu-central-1.</p>
+<p>Microsoft Azure AI Speech processing described in Section 3.5 is configured in the Germany West Central region in the European Union.</p>
+<p>Speech audio sent to OpenAI for transcription may be processed in the United States.</p>
+<p>Where EEA or Swiss personal data is transferred to a recipient in the United States or another country outside the EEA or Switzerland, the transfer is protected by the European Commission’s Standard Contractual Clauses incorporated into the applicable Data Processing Addendum or, where applicable, by a valid adequacy decision.</p>
+<p>For UK personal data, the Standard Contractual Clauses as amended by the UK International Data Transfer Addendum apply where required.</p>
+<p>Where Israeli or other applicable law imposes additional international-transfer requirements, we apply the legally required contractual, organizational or technical safeguards.</p>
+<p>You may contact us to obtain further information about, or a copy of, the applicable transfer safeguards, subject to appropriate confidentiality and security limitations.</p>
 <h2>10. Data retention</h2>
-<p>We retain personal information only for as long as reasonably necessary for the purposes described in this Policy, including to provide the Services, comply with legal duties, resolve disputes, prevent fraud, and enforce agreements.</p>
+<p>We retain personal information only for as long as reasonably necessary for the purposes described in this Policy, including to provide the Services, comply with legal duties, resolve disputes, prevent fraud and enforce agreements.</p>
 <p>Our current retention approach is:</p>
 <div class="tablewrap"><table>
 <thead><tr><th>Information</th><th>Typical retention</th></tr></thead><tbody>
 <tr><td>Registered account and active learning records</td><td>While the account remains active and until deletion is requested or otherwise required</td></tr>
-<tr><td>Deleted-account data in active systems</td><td>Targeted for deletion or irreversible de-identification within 30 days after a valid deletion request</td></tr>
-<tr><td>Guest learning records</td><td>On the device until the user clears App data, uninstalls the App, migrates the data, or the device is lost/reset</td></tr>
-<tr><td>Raw microphone audio</td><td>Not retained by us</td></tr>
-<tr><td>Recognized speech text and score</td><td>Retained as part of learning records until account deletion or local guest-data deletion</td></tr>
-<tr><td>Purchase and entitlement records</td><td>For as long as needed to provide access, restore purchases, prevent fraud, and meet tax, accounting, or legal requirements</td></tr>
-<tr><td>Push token and reminder settings</td><td>Until notifications are disabled, the token expires, the account is deleted, or no longer needed</td></tr>
-<tr><td>Support correspondence</td><td>For the time reasonably needed to resolve, document, and defend the request or claim</td></tr>
-<tr><td>Security and diagnostic logs</td><td>For a limited period based on security, debugging, abuse-prevention, and legal needs</td></tr>
-<tr><td>Backups</td><td>Until overwritten through the ordinary encrypted backup cycle; isolated backup copies are not used for ordinary product purposes</td></tr>
+<tr><td>Anonymous guest authentication and guest server records</td><td>While the anonymous guest account remains in use and until deletion, subject to limited legal or security exceptions</td></tr>
+<tr><td>Local guest learning records</td><td>On the device until App data is cleared, reset, overwritten or removed</td></tr>
+<tr><td>Speak-mode audio recording</td><td>Processed transiently for the request and not retained by Master 1000 as an audio recording</td></tr>
+<tr><td>Speaking-attempt results and metadata</td><td>Transcripts, scores and speaking-attempt records are retained as part of registered or anonymous user records until deletion or earlier deletion under our retention practices</td></tr>
+<tr><td>Daily speech-provider usage and technical records</td><td>Only for as long as reasonably necessary for rate limiting, troubleshooting, abuse prevention, service integrity and cost control</td></tr>
+<tr><td>First-party analytics records</td><td>Only for as long as reasonably necessary for the analytics purposes described in this Policy and deleted or de-identified when no longer necessary</td></tr>
+<tr><td>Purchase and entitlement records</td><td>For as long as needed to provide access, restore purchases, prevent fraud and meet applicable tax, accounting or legal requirements</td></tr>
+<tr><td>Push token and reminder settings</td><td>Until notifications are disabled, the token expires, the account is deleted or the information is otherwise no longer needed</td></tr>
+<tr><td>Support correspondence</td><td>For the time reasonably needed to resolve, document and defend the request or claim</td></tr>
+<tr><td>Security logs</td><td>For a limited period based on security, abuse-prevention and legal needs</td></tr>
+<tr><td>Backups</td><td>Until overwritten through the ordinary backup cycle</td></tr>
 <tr><td>Aggregated or irreversibly de-identified information</td><td>May be retained without a fixed period where legally permitted</td></tr>
 </tbody></table></div>
-<p>After account deletion, limited information may remain where retention is required for legal compliance, transaction records, fraud prevention, dispute resolution, or security. Apple and other independent controllers may retain their own records under their policies.</p>
-<p>Deleting a Master 1000 account does <strong>not</strong> automatically cancel an Apple subscription. You must separately cancel the subscription through your Apple ID subscription settings.</p>
+<p>After account deletion, limited information may remain where retention is required or permitted for legal compliance, transaction records, fraud prevention, dispute resolution or security.</p>
+<p>Apple, Google and other independent controllers may retain information under their own privacy policies.</p>
+<p>Deleting a Master 1000 account does not automatically cancel an Apple subscription. You must separately cancel the subscription through your Apple ID subscription settings.</p>
 <h2>11. Account deletion</h2>
-<p>Registered users can initiate deletion in the App through:</p>
-<p><strong>Settings → Delete account</strong></p>
-<p>After identity verification and any required confirmation:</p>
-<ul>
-<li>the account will be disabled or queued for deletion;</li>
-<li>associated cloud learning records will be deleted or irreversibly de-identified from active systems within 30 days, except information we must retain;</li>
-<li>access to cloud-synchronized progress and certificates may be permanently lost; and</li>
-<li>deletion cannot normally be reversed after completion.</li>
-</ul>
-<p>Before deleting your account, cancel any active auto-renewing subscription through Apple if you do not want future renewal charges. Account deletion alone does not control Apple billing.</p>
-<p>Guest users do not have a cloud account to delete. They may erase guest learning records by using an in-App reset option, if available, or by deleting the App and its local data.</p>
-<p>You may also request deletion at <strong><a href="mailto:Shaked54321@gmail.com">Shaked54321@gmail.com</a></strong>. We may verify identity before acting.</p>
+<p>Registered users and users with an anonymous guest authentication account can initiate deletion through the in-App account-deletion flow:</p>
+<p>Settings → Delete account</p>
+<p>When deletion completes, we delete the authentication user and associated user-linked rows under our control from the active service, except for limited information that we are legally required or permitted to retain for legal, security, fraud-prevention or similar purposes.</p>
+<p>Deletion may permanently remove learning progress, certificates, Speak-mode records and other information linked to the account and generally cannot be reversed.</p>
+<p>Deleting your Master 1000 account does not itself cancel an Apple App Store subscription. Subscription cancellation must be managed separately through Apple.</p>
+<p>Information independently controlled by Apple, Google or other third parties remains subject to those providers’ own retention obligations and privacy practices.</p>
+<p>You may also contact us at [<a href="mailto:Shaked54321@gmail.com">Shaked54321@gmail.com</a>](mailto:<a href="mailto:Shaked54321@gmail.com">Shaked54321@gmail.com</a>) regarding a deletion or privacy request. We may take reasonable steps to verify the request.</p>
 <h2>12. Your privacy rights</h2>
 <p>Depending on your location and applicable law, you may have the right to:</p>
 <ul>
@@ -357,18 +376,29 @@
 <p>This section applies to California residents to the extent Master 1000 is subject to the California Consumer Privacy Act, as amended (“CCPA”).</p>
 <p>During the preceding 12 months, or as reasonably anticipated for initial operation, we may have collected the following categories:</p>
 <div class="tablewrap"><table>
-<thead><tr><th>CCPA category</th><th>Examples</th><th>Source</th><th>Purpose</th><th>Disclosed for business purpose to</th></tr></thead><tbody>
-<tr><td>Identifiers</td><td>Name, email, account ID, IP, provider login ID</td><td>User, device, Apple/Google</td><td>Account, authentication, security, support</td><td>Supabase, login providers, security/support vendors</td></tr>
-<tr><td>Customer records / account information</td><td>Contact and account details</td><td>User</td><td>Service administration and support</td><td>Supabase and support vendors</td></tr>
-<tr><td>Commercial information</td><td>Product purchased, entitlement, subscription status, transaction events</td><td>Apple, RevenueCat</td><td>Billing status, access, restoration, fraud prevention</td><td>RevenueCat, Apple, infrastructure vendors</td></tr>
-<tr><td>Internet or electronic activity</td><td>App interactions, lesson activity, crash and diagnostic events</td><td>App/device</td><td>Deliver service, analytics, reliability, security</td><td>Supabase, analytics/crash providers</td></tr>
-<tr><td>Audio information</td><td>Raw speech audio is processed transiently on-device and is not collected or retained by us</td><td>Device microphone</td><td>On-device speech recognition</td><td>Apple framework on device; not our cloud</td></tr>
-<tr><td>Inferences</td><td>Mastery score, review schedule, progress estimate, completion forecast</td><td>Derived from learning activity</td><td>Personalize learning and show progress</td><td>Supabase and our service logic</td></tr>
-<tr><td>Sensitive personal information</td><td>Login credentials/tokens and account access information; precise geolocation is not collected</td><td>User, provider</td><td>Authentication and security only</td><td>Authentication and security providers</td></tr>
+<thead><tr><th>CCPA category</th><th>Examples we process</th><th>Main purposes</th><th>Recipients / processors</th></tr></thead><tbody>
+<tr><td>Identifiers</td><td>Name, email address, internal user ID, Apple/Google provider identity, anonymous-account identifier, generated per-install device ID and authentication-related identifiers</td><td>Account creation, authentication, security, functionality and first-party analytics</td><td>Supabase; Apple or Google where their sign-in service is used</td></tr>
+<tr><td>Commercial information</td><td>App purchase, receipt, entitlement, subscription and trial status</td><td>Providing and managing paid access</td><td>Apple and RevenueCat</td></tr>
+<tr><td>Internet or other electronic activity</td><td>App open/close, lesson start/finish/abandon, hint use, recall results, notification opens, selected language, App version, interaction duration, question counts and correct/incorrect counts</td><td>First-party analytics, functionality and product improvement</td><td>Supabase</td></tr>
+<tr><td>Audio and related electronic information</td><td>A short voice recording used during an online Speak request; recording duration; resulting transcript; pronunciation, accuracy, fluency, completeness, prosody and per-word scores; technical audio diagnostics</td><td>Speech transcription, pronunciation assessment and operation of Speak mode</td><td>Supabase, Microsoft Azure AI Speech and/or OpenAI</td></tr>
+<tr><td>Learning and profile information</td><td>Native and target language, daily goal, settings, XP, streaks, progress, review schedule, lesson activity, certificates and scores</td><td>Providing and personalizing the learning service</td><td>Supabase</td></tr>
+<tr><td>Inferences relating to learning</td><td>Mastery state, review timing, learning-performance and pronunciation results derived from activity</td><td>Spaced repetition, personalization and Speak-mode feedback</td><td>Supabase</td></tr>
+<tr><td>Technical and service-integrity information</td><td>Speaking provider, request counts, processed audio duration, estimated provider cost, errors, technical failures and provider request IDs</td><td>Rate limiting, troubleshooting, abuse prevention, service integrity and cost control</td><td>Supabase and the relevant speech processor</td></tr>
 </tbody></table></div>
-<p>We do not sell these categories and do not share them for cross-context behavioral advertising. We do not use or disclose sensitive personal information to infer characteristics about you or for purposes that would trigger a right to limit under the CCPA.</p>
-<p>California residents may have rights to know/access, delete, correct, opt out of sale or sharing, limit certain uses of sensitive personal information, and receive equal service and pricing. Because we do not sell or share personal information for covered advertising purposes, there is no sale/sharing opt-out needed for our current practices.</p>
-<p>Requests may be sent to <strong><a href="mailto:Shaked54321@gmail.com">Shaked54321@gmail.com</a></strong>. We will use reasonable methods to verify requests. An authorized agent may submit a request subject to proof of authority and identity verification. We do not offer a financial incentive in exchange for personal information.</p>
+<p>We do not sell personal information and we do not share personal information for cross-context behavioral advertising.</p>
+<p>California residents may have the right, subject to applicable law and exceptions, to:</p>
+<ul>
+<li>know and access personal information;</li>
+<li>request deletion;</li>
+<li>request correction;</li>
+<li>opt out of a sale or sharing of personal information, where such activity occurs;</li>
+<li>limit certain uses or disclosures of sensitive personal information where the statutory right applies;</li>
+<li>use an authorized agent; and</li>
+<li>receive non-discriminatory treatment for exercising applicable privacy rights.</li>
+</ul>
+<p>Because we do not currently sell personal information or share it for cross-context behavioral advertising, we do not currently provide a sale/sharing opt-out mechanism for those activities.</p>
+<p>Requests may be sent to [<a href="mailto:Shaked54321@gmail.com">Shaked54321@gmail.com</a>](mailto:<a href="mailto:Shaked54321@gmail.com">Shaked54321@gmail.com</a>). We may use reasonable methods to verify the request and the authority of an authorized agent.</p>
+<p>We do not offer a financial incentive in exchange for personal information.</p>
 <h2>13. Security</h2>
 <p>We use reasonable administrative, technical, and organizational measures intended to protect information, such as:</p>
 <ul>
@@ -383,15 +413,25 @@
 </ul>
 <p>No system is completely secure. You are responsible for protecting your device, email account, Apple/Google account, and Master 1000 credentials. Notify us promptly if you suspect unauthorized access.</p>
 <h2>14. Local storage, device permissions, and cookies</h2>
-<p>The App may use:</p>
+<p>The App stores certain information locally on your device, including:</p>
 <ul>
-<li>local databases or files to store guest progress and cached content;</li>
-<li>Keychain or equivalent secure storage for session tokens;</li>
-<li>operating-system storage for settings, permissions, and notification tokens; and</li>
-<li>SDK storage strictly necessary for authentication, subscriptions, diagnostics, and security.</li>
+<li>selected native and target languages;</li>
+<li>App settings and preferences;</li>
+<li>cached account information such as user ID, name, email address and guest status;</li>
+<li>onboarding state;</li>
+<li>learning progress;</li>
+<li>Premium and trial status;</li>
+<li>paywall-display state and lesson counts;</li>
+<li>a generated per-install device identifier;</li>
+<li>analytics events temporarily buffered while offline; and</li>
+<li>cached educational content.</li>
 </ul>
-<p>The App requests microphone permission only for Speak mode and notification permission only for optional push notifications. You can change permissions in device settings, though the related feature may stop working.</p>
-<p>Our website may use strictly necessary cookies or local storage for security, language selection, session handling, and legal-page functionality. We do not currently use advertising cookies. If non-essential website analytics or similar technologies are added, we will provide consent controls where required and update this Policy.</p>
+<p>The App also maintains a local 24-hour practice-hours profile reflecting the times of day at which you practise.</p>
+<p>This practice-hours profile is used on the device to help determine suitable times for practice reminders and is not uploaded to our servers.</p>
+<p>The generated device identifier and buffered analytics events may be transmitted to our Supabase analytics database when first-party analytics is enabled and an internet connection is available.</p>
+<p>Cached lesson content, sentence content and similar educational resources do not themselves contain personal information about you.</p>
+<p>The App requests microphone permission only for Speak mode and notification permission only for optional push notifications. You may change these permissions in your device settings, although the related feature may stop working.</p>
+<p>Our website may use strictly necessary cookies or local storage for security, language selection, session handling and legal-page functionality. We do not currently use advertising cookies.</p>
 <h2>15. Children and teenagers</h2>
 <p>Master 1000 is not directed to children under 13, and users under 13 may not create an account or use the Services.</p>
 <p>If you are between 13 and the age at which you can validly consent or enter a contract in your jurisdiction, you may use the Services only with permission from a parent or legal guardian where required by law.</p>
@@ -400,16 +440,18 @@
 <h2>16. Your choices</h2>
 <p>You may:</p>
 <ul>
-<li>use guest mode for locally stored learning progress;</li>
+<li>use guest mode without providing your name or email address;</li>
 <li>decline microphone access and use non-speaking exercises;</li>
+<li>decline online Speak processing where the App provides that choice;</li>
+<li>disable first-party analytics in Settings;</li>
 <li>disable push notifications;</li>
-<li>choose email, Apple, or Google sign-in options made available;</li>
-<li>review or update account information in Settings;</li>
+<li>use Sign in with Apple or Google Sign-In for a registered account;</li>
+<li>review or update available account information in Settings;</li>
 <li>change course and daily-goal preferences;</li>
-<li>request access, correction, export, or deletion; and</li>
+<li>request access, correction, export or deletion; and</li>
 <li>stop using the Services at any time.</li>
 </ul>
-<p>Disabling analytics, where an in-App control is available or where consent is required, will not affect the core paid functionality.</p>
+<p>Disabling first-party analytics will not affect core paid functionality.</p>
 <h2>17. Changes to this Policy</h2>
 <p>We may update this Policy to reflect changes in the Services, providers, law, or security practices. We will post the updated version and revise the “last updated” date. Where required, we will provide additional notice in the App, by email, or through another appropriate method and obtain consent if the change requires it.</p>
 <p>Material changes will not be applied retroactively in a manner that unlawfully reduces your rights.</p>

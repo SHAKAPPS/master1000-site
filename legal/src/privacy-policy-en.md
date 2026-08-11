@@ -2,18 +2,18 @@
 title: "Master 1000 Privacy Policy"
 language: "en"
 direction: "ltr"
-effective_date: "2026-07-13"
-last_updated: "2026-07-13"
+effective_date: "2026-08-11"
+last_updated: "2026-08-11"
 suggested_route: "/privacy"
 ---
 
 # Privacy Policy — Master 1000
 
-**Effective date and last updated:** July 13, 2026
+**Effective date and last updated:** August 11, 2026
 
 This Privacy Policy explains how **Master 1000 — Learn any language, fast!** (“**Master 1000**,” the “**App**,” “**we**,” “**us**,” or “**our**”) collects, uses, stores, discloses, and protects personal information when you use our mobile application, website, support channels, and related services (collectively, the “**Services**”).
 
-Master 1000 is operated by **[COMPANY NAME]**, an Israeli entity operated by **Shaked Yizhak**.
+Master 1000 is operated by **Shaked Yizhak**, an Israeli sole trader trading as Master 1000.
 
 **Controller / business contact details**
 
@@ -49,8 +49,8 @@ Master 1000 is designed around data minimization:
 - We do **not** share personal information for cross-context behavioral advertising.
 - We do **not** track your activity across unrelated apps or websites.
 - We do **not** collect precise location, contacts, photo library contents, or camera images.
-- Speak mode is designed to process speech recognition on the device. We do not store or upload raw microphone audio.
-- Guest learning records are stored locally on the device rather than in our cloud account database.
+- When Speak mode is used online, a short recording is sent securely through our Supabase Edge Function to Microsoft Azure AI Speech in the European Union or OpenAI in the United States, depending on the language and scoring mode, for transcription and/or pronunciation assessment. The audio recording is not retained after the request. When offline speech processing is available, the App falls back to Apple’s on-device Speech framework and the audio does not leave the device.
+- Guest mode uses an anonymous Supabase authentication account. Core guest learning progress remains on the device, while server-backed features such as online Speak mode and first-party analytics, if enabled, may process information server-side as described in this Policy.
 - Registered-user learning records are stored in the cloud so progress can be synchronized and restored.
 - Push notifications are optional and may be disabled at any time.
 
@@ -71,7 +71,7 @@ When you create a registered account, we may collect:
 - account status and preferences; and
 - information needed to maintain login sessions and protect the account.
 
-If you register with email, authentication credentials are handled through our authentication provider. We do not need access to your plain-text password.
+Registered accounts are created using Sign in with Apple or Google Sign-In. Guest mode uses an anonymous authentication account as described in Section 3.3.
 
 ### 3.2 Sign in with Apple and Google Sign-In
 
@@ -86,14 +86,15 @@ Apple and Google process information under their own privacy terms. We use the i
 
 ### 3.3 Guest mode
 
-You may use available guest functionality without creating a cloud account. In guest mode:
+When you use Master 1000 as a guest, the App creates an anonymous Supabase authentication account so that server-backed features can operate without requiring your name or email address.
 
-- learning progress, responses, mastery scores, review schedules, XP, goals, and similar learning records are intended to remain locally on the device;
-- guest learning records are not synchronized to our user-account database;
-- uninstalling the App, clearing App data, changing devices, or losing the device may permanently erase guest records; and
-- if you later create or connect an account, the App may offer to migrate selected local records to the cloud, subject to a clear user action.
+Core guest learning progress is stored locally on the device and is not synchronized to the registered-account learning tables.
 
-Guest mode does not necessarily prevent limited technical processing by Apple, the App Store, RevenueCat, push-notification infrastructure, or privacy-preserving crash/analytics tools when those features are used. Purchases, restore-purchase actions, crash reports, and push tokens may be processed as described below.
+If a guest uses online Speak mode, we may process and store speaking-attempt records and technical or rate-limit records linked to the anonymous user ID, as described in Section 3.5.
+
+If first-party analytics is enabled, analytics events may also be sent to Supabase with a generated device identifier. The analytics user ID may be null for guest activity.
+
+Local guest information may be removed when App data is cleared or the App is reset or uninstalled. Server-side information associated with an anonymous guest account can be deleted through the deletion mechanisms described in Section 11.
 
 ### 3.4 Learning and performance information
 
@@ -119,21 +120,44 @@ Certificates are internal learning milestones only. They are not government-issu
 
 ### 3.5 Speak mode, microphone, and speech recognition
 
-Speak mode requires microphone permission. When you activate it:
+Speak mode allows you to practise a sentence by recording a short voice clip.
 
-1. the microphone captures your voice temporarily;
-2. the App is designed to request **on-device speech recognition** through Apple’s Speech framework;
-3. the temporary audio is used to generate recognized text;
-4. the App compares the recognized text with the exercise and calculates a result or score; and
-5. only the resulting text, score, and related learning metadata may be saved.
+When you use Speak mode online:
 
-We do **not** intentionally upload raw speech audio to our servers, add it to your cloud account, or retain it as an audio recording.
+1. the App temporarily records a short clip through your device microphone;
+2. the recording is transmitted over HTTPS to our Supabase Edge Function;
+3. depending on the language and scoring mode, the recording is sent to either:
 
-On-device speech recognition depends on the device, operating-system version, language, downloaded language assets, and Apple’s technical support. The App should disable or limit Speak mode where on-device recognition is unavailable rather than silently sending audio to a cloud recognition provider. This statement must match the released implementation.
+   - Microsoft Azure AI Speech, using the Germany West Central region in the European Union, for speech recognition and pronunciation assessment where supported; or
+   - OpenAI, using the whisper-1 speech-to-text service in the United States, for speech transcription where Azure pronunciation assessment is not used;
+4. the processor returns a transcript and, where applicable, pronunciation and per-word scoring information; and
+5. Master 1000 stores the resulting speaking-attempt information described below.
 
-We do not use voice recordings to identify you, create a voiceprint, perform biometric identification, train a voice model, or advertise to you.
+The audio recording itself is processed only for the request and is not written by Master 1000 to a database or storage bucket. We do not retain the recording after processing.
 
-Apple may process operating-system permissions and on-device framework activity under Apple’s own terms. Text-to-Speech playback uses system or licensed voice technologies and is separate from recording your voice.
+For each online Speak attempt, we may store a speaking-attempt record linked to your registered or anonymous user ID. Depending on the provider and result, the record may include:
+
+- the language and sentence practised;
+- provider, mode, locale and request status;
+- recording duration and billable audio duration;
+- the resulting transcript;
+- accuracy, pronunciation, fluency, completeness and prosody scores;
+- per-word pronunciation or accuracy information;
+- our App score and pass/fail result;
+- provider request identifiers;
+- error and technical-failure information;
+- technical audio diagnostics returned by the provider, such as sample rate, channel count and loudness measurements; and
+- request or cost-related metadata.
+
+We may also store daily provider-usage information linked to your user ID, including the provider used, request count, processed audio seconds, estimated processing cost and technical-failure count. We use these records for rate limiting, service integrity, abuse prevention, troubleshooting and cost control.
+
+When compatible offline speech recognition is available, the App may fall back to Apple’s on-device Speech framework. In that case, the recording does not leave the device.
+
+We do not create voiceprints, speaker embeddings or reusable biometric templates, and we do not use speech recordings or speech characteristics to identify, authenticate or uniquely distinguish a person.
+
+We do not use Speak-mode audio for advertising or model training.
+
+Microphone permission may be denied or revoked through your device settings. If microphone access is denied, Speak mode may not function, but other available learning features can still be used.
 
 ### 3.6 Subscription and purchase information
 
@@ -158,26 +182,39 @@ If you allow push notifications, we may process:
 
 - a device push token;
 - notification permission status;
-- selected reminder preferences;
-- preferred practice time or frequency; and
-- delivery and interaction events where available.
+- reminder preferences;
+- locally or server-managed notification scheduling information; and
+- notification-open events where available.
 
-We use push notifications for optional practice reminders, streak reminders, course-progress messages, and important service notices. You can disable notifications in the App or device settings. Disabling promotional or reminder notifications does not prevent strictly necessary account, security, or legal communications sent by email where permitted.
+We currently use push notifications for optional daily practice reminders and for one reminder relating to the end of an eligible free trial.
 
-### 3.8 Device, diagnostics, analytics, and security information
+You can disable notifications at any time through the App or your device settings.
 
-We may collect limited technical information needed to operate, secure, and improve the Services, such as:
+### 3.8 First-party analytics, diagnostics, and security information
 
-- App version, operating-system version, device model, and language;
-- time zone or coarse locale derived from system settings, not precise GPS location;
-- session events, screen or feature interactions, and performance measurements;
-- crash logs, error codes, diagnostic traces, and network status;
-- pseudonymous installation, device, or session identifiers;
-- IP address as temporarily processed by hosting, security, or networking providers;
-- authentication, abuse-prevention, and security logs; and
-- consent and privacy-choice records.
+If first-party analytics is enabled, the App sends analytics events to our own Supabase database.
 
-Analytics and crash tools must be configured to avoid advertising use, cross-app tracking, and unnecessary direct identifiers. The current providers must be listed here before publication: **[ANALYTICS PROVIDER]** and **[CRASH REPORTING PROVIDER]**.
+These records may include:
+
+- a generated per-install device identifier;
+- a user ID for signed-in users, where applicable;
+- event name;
+- selected language;
+- App version;
+- timestamp; and
+- event properties such as lesson mode, question counts, duration, correct and incorrect answer counts and the reason for an event.
+
+Events currently include App open and close, lesson start, lesson finish, lesson abandonment, hint use, recall-item results and notification opens.
+
+We use this information to understand how the App is used, evaluate functionality and improve the Services.
+
+We do not send these analytics events to a third-party advertising or analytics provider, and we do not use them for advertising or cross-app tracking.
+
+You can disable first-party analytics at any time in Settings. After analytics is disabled, new analytics events will not be uploaded. Events generated while offline may be buffered locally and uploaded when connectivity returns if analytics remains enabled.
+
+We may also process authentication and security records and the technical or error information described in Section 3.5 as necessary to operate, troubleshoot and protect the Services.
+
+We do not use a third-party crash-reporting SDK.
 
 ### 3.9 Customer support and communications
 
@@ -201,12 +238,20 @@ The Services are not designed to collect:
 - health, medical, financial-account, or government-ID information;
 - advertising identifiers for behavioral advertising;
 - browsing activity across unrelated services;
-- raw voice recordings;
+- retained raw voice recordings after the transient processing described in Section 3.5;
 - voiceprints or biometric identifiers;
 - racial or ethnic origin, religion, political opinions, union membership, sex life, or sexual orientation; or
 - content from private communications unrelated to a support request.
 
 If a future feature requires a new category of information, we will provide notice and obtain permission where required before collection.
+
+### 3.11 Whether you must provide information
+
+Unless we expressly state otherwise, you are not legally required to provide personal information to Master 1000, and providing it is voluntary.
+
+Some information is necessary to use particular features. For example, authentication information is necessary to use a linked Apple or Google account, microphone input is necessary to use online Speak mode, and a push-notification token is necessary to receive reminders.
+
+If you choose not to provide information required for a particular feature, we may be unable to provide that feature, but other available parts of the Services may remain usable.
 
 ## 4. Sources of information
 
@@ -227,21 +272,22 @@ Where GDPR or UK GDPR applies, we rely on the following legal bases:
 
 | Purpose | Typical information | Legal basis |
 |---|---|---|
-| Create and administer an account | Name, email, login identifiers, preferences | Performance of a contract; steps requested before entering a contract |
+| Create and administer an account | Name, email, login identifiers, anonymous or registered user identifier and preferences | Performance of a contract; steps requested before entering a contract |
 | Deliver lessons and synchronize progress | Learning records, language selections, progress, Smart Recall schedule | Performance of a contract |
-| Operate Speak mode | Temporary microphone input, recognized text, score | Performance of a contract; consent/permission for microphone access where required |
-| Personalize Smart Recall and forecasts | Answers, mastery, timing, error patterns, progress | Performance of a contract; legitimate interests in effective product functionality |
+| Provide online Speak mode | Temporary microphone audio, transcript, pronunciation and scoring results and speaking-attempt metadata | Performance of our contract with you where the processing is necessary to provide the Speak feature you request. Device-level microphone permission and any separate permission required by an app-platform rule are obtained separately and are not themselves the GDPR legal basis for this processing |
+| Personalize Smart Recall and learning forecasts | Answers, mastery, timing, error patterns and progress | Performance of a contract; legitimate interests in effective product functionality |
+| Operate, secure and control use of speech-processing services | Provider usage records, request counts, processed audio duration, errors and technical records | Legitimate interests in service integrity, abuse prevention, troubleshooting, security and cost control |
 | Process and restore purchases | Receipt, product, entitlement and status | Performance of a contract; legal obligations; legitimate interests in fraud prevention |
-| Send optional reminders | Push token, preferences, delivery status | Consent |
-| Provide support | Contact details, messages, troubleshooting data | Performance of a contract; legitimate interests in customer service |
-| Protect the Services | Security logs, IP, device/session data, abuse signals | Legitimate interests in security, fraud prevention, and service integrity; legal obligations |
-| Improve reliability and usability | Aggregated or pseudonymous usage, crash and performance data | Legitimate interests; consent where local law requires |
-| Comply with law and enforce rights | Account, transaction, support, security records | Legal obligation; legitimate interests in legal claims and compliance |
-| Send material service or legal notices | Email, account status | Performance of a contract; legal obligation; legitimate interests |
+| Send optional reminders | Push token and reminder preferences | Consent |
+| Understand product usage and improve the Services | First-party analytics events, generated device ID, user ID where applicable and product-interaction properties | Our legitimate interests in understanding feature usage and improving the Services, subject to necessity and balancing against your rights and interests. You may object to this processing by disabling analytics in Settings. Consent is used instead where applicable law requires consent |
+| Provide support | Contact details, messages and troubleshooting data | Performance of a contract; legitimate interests in customer service |
+| Protect the Services | Security logs, IP address where technically processed, identifiers and abuse signals | Legitimate interests in security, fraud prevention and service integrity; legal obligations |
+| Comply with law and enforce rights | Account, transaction, support and security records | Legal obligation; legitimate interests in legal claims and compliance |
+| Send material service or legal notices | Email address and account status | Performance of a contract; legal obligation; legitimate interests |
 
-Our legitimate interests include keeping the App secure, preventing abuse, understanding feature performance, fixing errors, providing support, and improving the educational experience. We consider the impact on users and apply data-minimization and opt-out controls where appropriate.
+Our legitimate interests include keeping the App secure, preventing abuse, understanding feature performance, fixing errors, providing support and improving the educational experience. We consider the impact on users and apply data-minimization and opt-out controls where appropriate.
 
-Where we rely on consent, you may withdraw it at any time. Withdrawal does not affect processing already lawfully completed. Some features, such as Speak mode or push reminders, cannot function without the relevant permission.
+Where we rely on consent, you may withdraw it at any time. Withdrawal does not affect processing already lawfully completed.
 
 ## 6. Smart Recall, forecasts, and automated processing
 
@@ -249,11 +295,15 @@ Smart Recall uses learning data to schedule reviews and estimate mastery. The Ap
 
 These outputs are educational recommendations and estimates. They do not make decisions that produce legal, employment, credit, insurance, immigration, healthcare, educational-admission, or similarly significant effects. You may continue learning even if a forecast is inaccurate, and you can change your daily goals and practice patterns.
 
-## 7. AI-assisted lesson content
+## 7. AI-assisted lesson content and speech processing
 
-Some lesson material may be drafted or translated with the assistance of artificial-intelligence tools and then reviewed by our content team. AI-assisted content may still contain errors, unnatural phrasing, regional differences, or disputed translations.
+Some lesson material may be drafted, translated, edited or quality-checked with the assistance of artificial-intelligence tools and then reviewed by our content team.
 
-Ordinary use of published lessons does not require sending your personal learning records or microphone audio to a generative-AI provider. If we later introduce a feature that sends personal information to an AI provider, we will disclose the provider, purpose, information involved, and relevant choices before or when the feature is activated.
+AI-assisted lesson-content creation is separate from Speak mode.
+
+When you use Speak mode online, microphone audio may be sent to Microsoft Azure AI Speech or OpenAI as described in Sections 3.5 and 8.1.
+
+We do not send Speak-mode audio to either provider for advertising, voice identification or model training.
 
 ## 8. How we disclose information
 
@@ -261,17 +311,18 @@ We disclose personal information only as reasonably necessary for the following 
 
 ### 8.1 Service providers and processors
 
-| Provider or category | Function | Information typically involved |
-|---|---|---|
-| Supabase | Database, authentication, hosting, storage, synchronization, security | Account details, learning records, identifiers, logs, support-related technical data |
-| RevenueCat | Subscription status, receipt validation, entitlement management, purchase restoration | App-user identifier, receipt/transaction data, product and subscription status |
-| Apple | App distribution, Apple ID payment, Sign in with Apple, push notifications, system permissions, on-device speech and TTS frameworks | Apple-controlled account/payment data, receipts, push tokens, permission and framework activity |
-| Google | Google Sign-In, when selected | Google account identifier, name/email as authorized, authentication assertions |
-| [ANALYTICS PROVIDER] | Privacy-preserving product analytics | Pseudonymous usage and device/app data |
-| [CRASH REPORTING PROVIDER] | Crash and reliability diagnostics | Crash traces, device/app data, pseudonymous identifiers |
-| Hosting, security, email, and support vendors | Infrastructure, delivery, security, support | Limited account, technical, and communication data necessary for the service |
+| Provider | What we use it for | Personal information involved | Main processing location |
+|---|---|---|---|
+| Supabase | Authentication, PostgreSQL database, Edge Functions and first-party analytics | Account identifiers, profile information, learning data, speaking results and metadata, analytics events and technical records | European Union; our project is configured in eu-central-1 |
+| RevenueCat | Subscription entitlement and purchase-status management | App user identifier, receipt and purchase information, entitlement and subscription status | As described by RevenueCat’s applicable terms and privacy documentation |
+| Apple | Sign in with Apple, App Store billing, push-notification infrastructure and on-device speech/TTS functions | Apple account information authorized by you, purchase information and push tokens, as applicable | Under Apple’s applicable terms and privacy documentation |
+| Google | Google Sign-In | Google identifier, name and email address authorized by you | Under Google’s applicable terms and privacy documentation |
+| Microsoft Azure AI Speech | Online speech-to-text and pronunciation assessment for supported languages | Short transient voice recording, language/locale and request information; Azure returns transcript and pronunciation/scoring information | Germany West Central, European Union |
+| OpenAI | Online speech-to-text fallback using whisper-1 | Short transient voice recording and related language/request information; OpenAI returns a transcript | United States |
 
-Providers are required by contract or applicable law to protect information and process it only for authorized purposes. Some providers also process certain data as independent controllers under their own terms.
+We require processors acting on our instructions to protect personal information and process it only for authorized purposes, subject to applicable contractual and legal requirements.
+
+Some providers, including Apple or Google for certain activities, may process information as independent controllers under their own terms.
 
 ### 8.2 Legal, safety, and rights-protection disclosures
 
@@ -297,61 +348,65 @@ Because we do not sell or share personal information for those purposes, we do n
 
 ## 9. International data transfers
 
-We are based in Israel and serve users globally. Information may be processed in Israel and in countries where our providers or their subprocessors operate. Supabase project data may be hosted in the region selected for the project, while support, security, content-delivery, or subprocessor operations may occur elsewhere.
+We are based in Israel and serve users globally. Personal information may therefore be processed in Israel and in countries where our providers or their subprocessors operate.
 
-Where personal information is transferred from the European Economic Area, United Kingdom, Switzerland, Israel, or another jurisdiction that restricts international transfers, we use or require an appropriate transfer mechanism where legally required, such as:
+Our primary Supabase project is configured in the European Union in eu-central-1.
 
-- an adequacy decision;
-- the European Commission’s Standard Contractual Clauses;
-- the UK International Data Transfer Addendum or International Data Transfer Agreement;
-- contractual commitments required by Israeli data-transfer rules;
-- transfer-risk assessments and supplementary technical or organizational measures; or
-- another lawful derogation or mechanism.
+Microsoft Azure AI Speech processing described in Section 3.5 is configured in the Germany West Central region in the European Union.
 
-You may contact us for more information about applicable transfer safeguards, subject to confidentiality and security limitations.
+Speech audio sent to OpenAI for transcription may be processed in the United States.
+
+Where EEA or Swiss personal data is transferred to a recipient in the United States or another country outside the EEA or Switzerland, the transfer is protected by the European Commission’s Standard Contractual Clauses incorporated into the applicable Data Processing Addendum or, where applicable, by a valid adequacy decision.
+
+For UK personal data, the Standard Contractual Clauses as amended by the UK International Data Transfer Addendum apply where required.
+
+Where Israeli or other applicable law imposes additional international-transfer requirements, we apply the legally required contractual, organizational or technical safeguards.
+
+You may contact us to obtain further information about, or a copy of, the applicable transfer safeguards, subject to appropriate confidentiality and security limitations.
 
 ## 10. Data retention
 
-We retain personal information only for as long as reasonably necessary for the purposes described in this Policy, including to provide the Services, comply with legal duties, resolve disputes, prevent fraud, and enforce agreements.
+We retain personal information only for as long as reasonably necessary for the purposes described in this Policy, including to provide the Services, comply with legal duties, resolve disputes, prevent fraud and enforce agreements.
 
 Our current retention approach is:
 
 | Information | Typical retention |
 |---|---|
 | Registered account and active learning records | While the account remains active and until deletion is requested or otherwise required |
-| Deleted-account data in active systems | Targeted for deletion or irreversible de-identification within 30 days after a valid deletion request |
-| Guest learning records | On the device until the user clears App data, uninstalls the App, migrates the data, or the device is lost/reset |
-| Raw microphone audio | Not retained by us |
-| Recognized speech text and score | Retained as part of learning records until account deletion or local guest-data deletion |
-| Purchase and entitlement records | For as long as needed to provide access, restore purchases, prevent fraud, and meet tax, accounting, or legal requirements |
-| Push token and reminder settings | Until notifications are disabled, the token expires, the account is deleted, or no longer needed |
-| Support correspondence | For the time reasonably needed to resolve, document, and defend the request or claim |
-| Security and diagnostic logs | For a limited period based on security, debugging, abuse-prevention, and legal needs |
-| Backups | Until overwritten through the ordinary encrypted backup cycle; isolated backup copies are not used for ordinary product purposes |
+| Anonymous guest authentication and guest server records | While the anonymous guest account remains in use and until deletion, subject to limited legal or security exceptions |
+| Local guest learning records | On the device until App data is cleared, reset, overwritten or removed |
+| Speak-mode audio recording | Processed transiently for the request and not retained by Master 1000 as an audio recording |
+| Speaking-attempt results and metadata | Transcripts, scores and speaking-attempt records are retained as part of registered or anonymous user records until deletion or earlier deletion under our retention practices |
+| Daily speech-provider usage and technical records | Only for as long as reasonably necessary for rate limiting, troubleshooting, abuse prevention, service integrity and cost control |
+| First-party analytics records | Only for as long as reasonably necessary for the analytics purposes described in this Policy and deleted or de-identified when no longer necessary |
+| Purchase and entitlement records | For as long as needed to provide access, restore purchases, prevent fraud and meet applicable tax, accounting or legal requirements |
+| Push token and reminder settings | Until notifications are disabled, the token expires, the account is deleted or the information is otherwise no longer needed |
+| Support correspondence | For the time reasonably needed to resolve, document and defend the request or claim |
+| Security logs | For a limited period based on security, abuse-prevention and legal needs |
+| Backups | Until overwritten through the ordinary backup cycle |
 | Aggregated or irreversibly de-identified information | May be retained without a fixed period where legally permitted |
 
-After account deletion, limited information may remain where retention is required for legal compliance, transaction records, fraud prevention, dispute resolution, or security. Apple and other independent controllers may retain their own records under their policies.
+After account deletion, limited information may remain where retention is required or permitted for legal compliance, transaction records, fraud prevention, dispute resolution or security.
 
-Deleting a Master 1000 account does **not** automatically cancel an Apple subscription. You must separately cancel the subscription through your Apple ID subscription settings.
+Apple, Google and other independent controllers may retain information under their own privacy policies.
+
+Deleting a Master 1000 account does not automatically cancel an Apple subscription. You must separately cancel the subscription through your Apple ID subscription settings.
 
 ## 11. Account deletion
 
-Registered users can initiate deletion in the App through:
+Registered users and users with an anonymous guest authentication account can initiate deletion through the in-App account-deletion flow:
 
-**Settings → Delete account**
+Settings → Delete account
 
-After identity verification and any required confirmation:
+When deletion completes, we delete the authentication user and associated user-linked rows under our control from the active service, except for limited information that we are legally required or permitted to retain for legal, security, fraud-prevention or similar purposes.
 
-- the account will be disabled or queued for deletion;
-- associated cloud learning records will be deleted or irreversibly de-identified from active systems within 30 days, except information we must retain;
-- access to cloud-synchronized progress and certificates may be permanently lost; and
-- deletion cannot normally be reversed after completion.
+Deletion may permanently remove learning progress, certificates, Speak-mode records and other information linked to the account and generally cannot be reversed.
 
-Before deleting your account, cancel any active auto-renewing subscription through Apple if you do not want future renewal charges. Account deletion alone does not control Apple billing.
+Deleting your Master 1000 account does not itself cancel an Apple App Store subscription. Subscription cancellation must be managed separately through Apple.
 
-Guest users do not have a cloud account to delete. They may erase guest learning records by using an in-App reset option, if available, or by deleting the App and its local data.
+Information independently controlled by Apple, Google or other third parties remains subject to those providers’ own retention obligations and privacy practices.
 
-You may also request deletion at **Shaked54321@gmail.com**. We may verify identity before acting.
+You may also contact us at [Shaked54321@gmail.com](mailto:Shaked54321@gmail.com) regarding a deletion or privacy request. We may take reasonable steps to verify the request.
 
 ## 12. Your privacy rights
 
@@ -391,21 +446,33 @@ This section applies to California residents to the extent Master 1000 is subjec
 
 During the preceding 12 months, or as reasonably anticipated for initial operation, we may have collected the following categories:
 
-| CCPA category | Examples | Source | Purpose | Disclosed for business purpose to |
-|---|---|---|---|---|
-| Identifiers | Name, email, account ID, IP, provider login ID | User, device, Apple/Google | Account, authentication, security, support | Supabase, login providers, security/support vendors |
-| Customer records / account information | Contact and account details | User | Service administration and support | Supabase and support vendors |
-| Commercial information | Product purchased, entitlement, subscription status, transaction events | Apple, RevenueCat | Billing status, access, restoration, fraud prevention | RevenueCat, Apple, infrastructure vendors |
-| Internet or electronic activity | App interactions, lesson activity, crash and diagnostic events | App/device | Deliver service, analytics, reliability, security | Supabase, analytics/crash providers |
-| Audio information | Raw speech audio is processed transiently on-device and is not collected or retained by us | Device microphone | On-device speech recognition | Apple framework on device; not our cloud |
-| Inferences | Mastery score, review schedule, progress estimate, completion forecast | Derived from learning activity | Personalize learning and show progress | Supabase and our service logic |
-| Sensitive personal information | Login credentials/tokens and account access information; precise geolocation is not collected | User, provider | Authentication and security only | Authentication and security providers |
+| CCPA category | Examples we process | Main purposes | Recipients / processors |
+|---|---|---|---|
+| Identifiers | Name, email address, internal user ID, Apple/Google provider identity, anonymous-account identifier, generated per-install device ID and authentication-related identifiers | Account creation, authentication, security, functionality and first-party analytics | Supabase; Apple or Google where their sign-in service is used |
+| Commercial information | App purchase, receipt, entitlement, subscription and trial status | Providing and managing paid access | Apple and RevenueCat |
+| Internet or other electronic activity | App open/close, lesson start/finish/abandon, hint use, recall results, notification opens, selected language, App version, interaction duration, question counts and correct/incorrect counts | First-party analytics, functionality and product improvement | Supabase |
+| Audio and related electronic information | A short voice recording used during an online Speak request; recording duration; resulting transcript; pronunciation, accuracy, fluency, completeness, prosody and per-word scores; technical audio diagnostics | Speech transcription, pronunciation assessment and operation of Speak mode | Supabase, Microsoft Azure AI Speech and/or OpenAI |
+| Learning and profile information | Native and target language, daily goal, settings, XP, streaks, progress, review schedule, lesson activity, certificates and scores | Providing and personalizing the learning service | Supabase |
+| Inferences relating to learning | Mastery state, review timing, learning-performance and pronunciation results derived from activity | Spaced repetition, personalization and Speak-mode feedback | Supabase |
+| Technical and service-integrity information | Speaking provider, request counts, processed audio duration, estimated provider cost, errors, technical failures and provider request IDs | Rate limiting, troubleshooting, abuse prevention, service integrity and cost control | Supabase and the relevant speech processor |
 
-We do not sell these categories and do not share them for cross-context behavioral advertising. We do not use or disclose sensitive personal information to infer characteristics about you or for purposes that would trigger a right to limit under the CCPA.
+We do not sell personal information and we do not share personal information for cross-context behavioral advertising.
 
-California residents may have rights to know/access, delete, correct, opt out of sale or sharing, limit certain uses of sensitive personal information, and receive equal service and pricing. Because we do not sell or share personal information for covered advertising purposes, there is no sale/sharing opt-out needed for our current practices.
+California residents may have the right, subject to applicable law and exceptions, to:
 
-Requests may be sent to **Shaked54321@gmail.com**. We will use reasonable methods to verify requests. An authorized agent may submit a request subject to proof of authority and identity verification. We do not offer a financial incentive in exchange for personal information.
+- know and access personal information;
+- request deletion;
+- request correction;
+- opt out of a sale or sharing of personal information, where such activity occurs;
+- limit certain uses or disclosures of sensitive personal information where the statutory right applies;
+- use an authorized agent; and
+- receive non-discriminatory treatment for exercising applicable privacy rights.
+
+Because we do not currently sell personal information or share it for cross-context behavioral advertising, we do not currently provide a sale/sharing opt-out mechanism for those activities.
+
+Requests may be sent to [Shaked54321@gmail.com](mailto:Shaked54321@gmail.com). We may use reasonable methods to verify the request and the authority of an authorized agent.
+
+We do not offer a financial incentive in exchange for personal information.
 
 ## 13. Security
 
@@ -424,16 +491,30 @@ No system is completely secure. You are responsible for protecting your device, 
 
 ## 14. Local storage, device permissions, and cookies
 
-The App may use:
+The App stores certain information locally on your device, including:
 
-- local databases or files to store guest progress and cached content;
-- Keychain or equivalent secure storage for session tokens;
-- operating-system storage for settings, permissions, and notification tokens; and
-- SDK storage strictly necessary for authentication, subscriptions, diagnostics, and security.
+- selected native and target languages;
+- App settings and preferences;
+- cached account information such as user ID, name, email address and guest status;
+- onboarding state;
+- learning progress;
+- Premium and trial status;
+- paywall-display state and lesson counts;
+- a generated per-install device identifier;
+- analytics events temporarily buffered while offline; and
+- cached educational content.
 
-The App requests microphone permission only for Speak mode and notification permission only for optional push notifications. You can change permissions in device settings, though the related feature may stop working.
+The App also maintains a local 24-hour practice-hours profile reflecting the times of day at which you practise.
 
-Our website may use strictly necessary cookies or local storage for security, language selection, session handling, and legal-page functionality. We do not currently use advertising cookies. If non-essential website analytics or similar technologies are added, we will provide consent controls where required and update this Policy.
+This practice-hours profile is used on the device to help determine suitable times for practice reminders and is not uploaded to our servers.
+
+The generated device identifier and buffered analytics events may be transmitted to our Supabase analytics database when first-party analytics is enabled and an internet connection is available.
+
+Cached lesson content, sentence content and similar educational resources do not themselves contain personal information about you.
+
+The App requests microphone permission only for Speak mode and notification permission only for optional push notifications. You may change these permissions in your device settings, although the related feature may stop working.
+
+Our website may use strictly necessary cookies or local storage for security, language selection, session handling and legal-page functionality. We do not currently use advertising cookies.
 
 ## 15. Children and teenagers
 
@@ -449,16 +530,18 @@ The App is not intended for Apple’s Kids Category unless separately configured
 
 You may:
 
-- use guest mode for locally stored learning progress;
+- use guest mode without providing your name or email address;
 - decline microphone access and use non-speaking exercises;
+- decline online Speak processing where the App provides that choice;
+- disable first-party analytics in Settings;
 - disable push notifications;
-- choose email, Apple, or Google sign-in options made available;
-- review or update account information in Settings;
+- use Sign in with Apple or Google Sign-In for a registered account;
+- review or update available account information in Settings;
 - change course and daily-goal preferences;
-- request access, correction, export, or deletion; and
+- request access, correction, export or deletion; and
 - stop using the Services at any time.
 
-Disabling analytics, where an in-App control is available or where consent is required, will not affect the core paid functionality.
+Disabling first-party analytics will not affect core paid functionality.
 
 ## 17. Changes to this Policy
 

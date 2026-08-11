@@ -2,16 +2,16 @@
 title: "Master 1000 Terms of Use"
 language: "en"
 direction: "ltr"
-effective_date: "2026-07-13"
-last_updated: "2026-07-13"
+effective_date: "2026-08-11"
+last_updated: "2026-08-11"
 suggested_route: "/terms"
 ---
 
 # Terms of Use — Master 1000
 
-**Effective date and last updated:** July 13, 2026
+**Effective date and last updated:** August 11, 2026
 
-These Terms of Use (“**Terms**”) form a binding agreement between you and **[COMPANY NAME]**, an Israeli entity operated by **Shaked Yizhak** (“**Master 1000**,” “**we**,” “**us**,” or “**our**”), regarding your access to and use of **Master 1000 — Learn any language, fast!**, our websites, content, subscriptions, and related services (collectively, the “**Services**”).
+These Terms of Use (“**Terms**”) form a binding agreement between you and **Shaked Yizhak**, an Israeli sole trader trading as **Master 1000** (“**Master 1000**,” “**we**,” “**us**,” or “**our**”), regarding your access to and use of **Master 1000 — Learn any language, fast!**, our websites, content, subscriptions, and related services (collectively, the “**Services**”).
 
 **Provider details**
 
@@ -42,7 +42,7 @@ Master 1000 is a language-learning application built around short lessons and a 
 - 100-sentence levels or milestones;
 - word-ordering, listening, and speaking exercises;
 - Text-to-Speech playback;
-- Speak mode with on-device speech recognition;
+- Speak mode with online speech processing through the providers described in the Privacy Policy and an on-device speech-processing fallback when available offline;
 - “Smart Recall” spaced-review scheduling;
 - mastery scores, XP, streaks, goals, statistics, and forecasts;
 - mastery exams;
@@ -78,7 +78,11 @@ You may report suspected errors to **Shaked54321@gmail.com**. We are not require
 
 ### 5.1 Registered accounts
 
-You may register using an email address and name, Google Sign-In, or Sign in with Apple. You agree to provide accurate information and keep it reasonably current.
+You may create or sign in to a registered account using Sign in with Apple or Google Sign-In.
+
+For a registered account, we may receive your name and email address from the sign-in provider to the extent you authorize that provider to share them with us.
+
+You agree to provide accurate information and keep it reasonably current.
 
 You are responsible for:
 
@@ -91,9 +95,15 @@ You may not create accounts using another person’s identity or use an account 
 
 ### 5.2 Guest mode
 
-Guest mode may allow limited use without a cloud account. Guest learning data is stored locally and may be lost if you uninstall the App, clear its data, reset or replace the device, or experience device failure.
+Guest mode uses an anonymous authentication account.
 
-We do not promise recovery, synchronization, or transfer of guest data unless the App expressly provides a migration function.
+Core guest learning progress is stored locally on the device.
+
+Server-backed features, including online Speak mode and first-party analytics where enabled, may process information server-side as described in the Privacy Policy.
+
+Local guest information may be lost if you uninstall the App, clear its data, reset or replace the device or experience device failure.
+
+We do not promise recovery, synchronization or transfer of locally stored guest learning data unless the App expressly provides such functionality.
 
 ### 5.3 One user; no account resale
 
@@ -136,15 +146,23 @@ Recognized speech text, exercise answers, and learning records may be processed 
 
 If you voluntarily provide product ideas or feedback, you agree that we may use them without restriction or compensation, provided we do not publicly identify you without permission.
 
-## 9. Microphone, speech recognition, and Text-to-Speech
+## 9. Speak Mode and Speech Processing
 
-Speak mode requires microphone permission. The released App is intended to use Apple’s on-device speech-recognition capability, save only recognized text and scoring data, and not retain raw microphone audio.
+Speak mode allows you to practise pronunciation by recording a short spoken sentence.
 
-On-device recognition may be unavailable for some devices or languages. Speak mode may be disabled or perform differently in those circumstances. Recognition and pronunciation scores may be inaccurate and should not be treated as professional phonetic assessment.
+When Speak mode is used online, the recording is transmitted securely through our Supabase infrastructure to Microsoft Azure AI Speech or OpenAI, depending on the language and scoring mode, for transcription and/or pronunciation assessment.
 
-Text-to-Speech voices are generated through system or licensed technologies. Voice availability, pronunciation, speed, quality, and accents may change with the operating system and language package.
+The audio recording is processed for the request and is not retained by Master 1000 after processing.
 
-You must not use Speak mode to record another person without lawful permission.
+We may store the resulting transcript, applicable pronunciation and per-word scores, technical information and other speaking-attempt information as described in the Privacy Policy.
+
+When an offline on-device speech-processing option is available, the App may use Apple’s on-device Speech framework instead, in which case the recording does not leave the device.
+
+We do not use speech recordings to create voiceprints, speaker embeddings or reusable biometric templates, identify or authenticate users, train models or deliver advertising.
+
+Your use of online Speak mode is also subject to microphone permission and any additional disclosure or permission presented by the App before third-party online speech processing begins.
+
+Text-to-Speech playback is separate from recording your voice and may use Apple system technologies or other licensed voice technologies.
 
 ## 10. Free access and Premium access
 
@@ -241,7 +259,7 @@ You agree not to:
 5. use bots, crawlers, scripts, automation, or data-extraction tools without written permission;
 6. resell, rent, sublicense, distribute, mirror, frame, or commercially exploit the Services;
 7. upload malware, interfere with infrastructure, test vulnerabilities without authorization, or overload the Services;
-8. impersonate another person, create fraudulent accounts, or manipulate progress, certificates, purchases, or referral systems;
+8. impersonate another person, create fraudulent accounts, or manipulate learning progress, certificates, subscription status or purchases;
 9. use the Services to harass, threaten, discriminate, defraud, or infringe intellectual property;
 10. attempt to obtain another user’s credentials or data;
 11. record another person through Speak mode without lawful permission;
@@ -252,11 +270,20 @@ We may investigate suspected misuse and suspend access where reasonably necessar
 
 ## 14. Third-party services and terms
 
-The Services rely on third-party platforms and providers, including Apple, Google, Supabase, RevenueCat, and diagnostic or hosting providers.
+The Services rely on third-party platforms and providers including:
 
-Your use of those services may be governed by separate terms. You agree to comply with applicable third-party terms, including Apple Media Services terms, App Store usage rules, Apple ID terms, and network/data-plan terms.
+- Apple for App Store billing, Sign in with Apple, push-notification infrastructure and certain on-device technologies;
+- Google for Google Sign-In;
+- Supabase for authentication, database services, Edge Functions and first-party analytics infrastructure;
+- RevenueCat for subscription entitlement management;
+- Microsoft Azure AI Speech for certain online speech-transcription and pronunciation-assessment requests; and
+- OpenAI for certain online speech-to-text requests.
 
-We are not responsible for a third-party service’s independent acts, outages, account decisions, policy changes, or data practices, but we remain responsible where applicable law makes us responsible.
+Your use of those services may also be subject to the applicable third party’s terms and privacy practices.
+
+The personal-information processing performed through these providers is described in our Privacy Policy.
+
+We are not responsible for a third party’s independent acts, outages, account decisions or policy changes, except to the extent applicable law makes us responsible.
 
 ## 15. Availability, maintenance, and changes
 

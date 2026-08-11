@@ -9,56 +9,49 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#0B0C13; --card:#12141F; --text:#F2F3F8; --muted:#9CA1BC; --lime:#9CD63E; --purple:#8B7CF6; --border:#23273A; }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { background:var(--bg); color:var(--text); font-family:'Outfit','Heebo',-apple-system,'Segoe UI',Roboto,sans-serif; line-height:1.7; }
-  .wrap { max-width:840px; margin:0 auto; padding:44px 22px 80px; }
-  nav { display:flex; align-items:center; gap:16px; margin-bottom:40px; flex-wrap:wrap; }
-  nav .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; color:var(--text); text-decoration:none; margin-inline-end:auto; }
-  nav a { color:var(--muted); text-decoration:none; font-weight:600; font-size:14px; }
-  nav a:hover, nav a.on, nav a:focus-visible { color:var(--lime); outline:none; }
-  a:focus-visible { outline:2px solid var(--lime); outline-offset:2px; border-radius:4px; }
-  .mark { width:34px; height:26px; background:var(--lime); border-radius:8px; position:relative; display:flex; align-items:center; justify-content:center; color:#12141F; font-weight:800; font-size:11px; }
-  .mark::after { content:''; position:absolute; inset-inline-start:5px; bottom:-6px; border:6px solid transparent; border-top-color:var(--lime); border-inline-start-color:var(--lime); }
-  h1 { font-size:29px; font-weight:800; letter-spacing:-.01em; margin:6px 0 14px; }
-  h2 { font-size:18px; font-weight:800; margin:32px 0 8px; color:var(--lime); }
-  h3 { font-size:15.5px; font-weight:800; margin:22px 0 6px; }
-  p { margin:10px 0; color:#D5D8E4; font-size:15px; }
-  ul, ol { margin:10px 0; padding-inline-start:24px; color:#D5D8E4; font-size:15px; }
-  li { margin:5px 0; }
-  a { color:var(--purple); }
-  strong { color:var(--text); }
-  .tablewrap { overflow-x:auto; margin:14px 0; border:1px solid var(--border); border-radius:12px; }
-  table { border-collapse:collapse; width:100%; min-width:560px; font-size:13.5px; }
-  th, td { text-align:start; padding:10px 12px; border-bottom:1px solid var(--border); color:#D5D8E4; vertical-align:top; }
-  th { color:var(--text); background:var(--card); font-weight:700; }
-  tr:last-child td { border-bottom:none; }
-  .langswitch { display:inline-block; margin-bottom:8px; font-weight:700; font-size:13px; }
-  footer { margin-top:56px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:12.5px; line-height:2; }
-  footer a { color:var(--muted); margin-inline-end:14px; }
-  footer a:hover { color:var(--lime); }
-  .hero { text-align:center; padding:40px 0 10px; }
-  .hero h1 { font-size:40px; }
-  .hero p { font-size:17px; color:var(--muted); max-width:460px; margin:14px auto; }
-  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:34px; }
-  .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:22px; text-decoration:none; transition:border-color .15s; }
-  .card:hover { border-color:var(--lime); }
-  .card h3 { color:var(--text); font-size:16px; font-weight:800; margin:0 0 6px; }
-  .card p { font-size:13px; margin:0; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#0B0C13;color:#F2F3F8;font-family:'Outfit','Heebo',-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.7}
+  .topnav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(11,12,19,.72);border-bottom:1px solid rgba(35,39,58,.7)}
+  .topnav-in{max-width:760px;margin:0 auto;padding:15px 28px;display:flex;align-items:center;gap:11px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+  .brand span{font-weight:800;font-size:16px;color:#F2F3F8}
+  .navlinks{margin-left:auto;display:flex;gap:22px}
+  .navlinks a{color:#9CA1BC;text-decoration:none;font-weight:600;font-size:14px}
+  .navlinks a.on,.navlinks a:hover{color:#F2F3F8}
+  .wrap{max-width:760px;margin:0 auto;padding:56px 28px 90px}
+  a{color:#BFEF5A;text-decoration:none}a:hover{color:#8B7CF6}
+  a:focus-visible{outline:2px solid #BFEF5A;outline-offset:2px;border-radius:4px}
+  h1{font-weight:900;font-size:38px;letter-spacing:-.02em;margin:0 0 10px}
+  h2{font-weight:800;font-size:19px;letter-spacing:-.01em;margin:34px 0 10px;color:#F2F3F8}
+  h3{font-weight:800;font-size:15.5px;margin:22px 0 6px;color:#F2F3F8}
+  p{margin:0 0 12px;color:#9CA1BC;font-size:14.5px;font-weight:500;line-height:1.7}
+  ul,ol{margin:10px 0;padding-inline-start:22px;color:#9CA1BC;font-size:14.5px}
+  li{margin:6px 0;line-height:1.7}
+  strong{color:#F2F3F8;font-weight:700}
+  .tablewrap{overflow-x:auto;margin:14px 0;border:1px solid #23273A;border-radius:12px}
+  table{border-collapse:collapse;width:100%;min-width:560px;font-size:13px}
+  th,td{text-align:start;padding:10px 12px;border-bottom:1px solid #23273A;color:#9CA1BC;vertical-align:top}
+  th{color:#F2F3F8;background:#12141F;font-weight:700}
+  tr:last-child td{border-bottom:none}
+  .langswitch{display:inline-block;margin-bottom:8px;font-weight:700;font-size:13px}
+  footer{margin-top:44px;padding-top:22px;border-top:1px solid #1A1D2B;color:#6E7391;font-size:12.5px;line-height:2}
+  footer a{color:#9CA1BC;margin-inline-end:14px}
+  footer a:hover{color:#BFEF5A}
 </style>
 </head>
 <body>
+<div class="topnav"><div class="topnav-in">
+  <a class="brand" href="/">
+    <svg width="30" height="30" viewBox="0 0 68 68"><defs><linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D8FA82"></stop><stop offset=".6" stop-color="#BFEF5A"></stop><stop offset="1" stop-color="#9ED93B"></stop></linearGradient></defs><path d="M34 4 c17 0 28 10.5 28 26 c0 15.5 -11 26 -28 26 h-8 l-11.5 9.8 q-2.8 2.4 -2.8 -1.2 v-13.4 c-6 -4.8 -9.7 -12 -9.7 -21.2 c0 -15.5 11 -26 32 -26 z" fill="url(#pl)"></path><text x="33" y="40" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="900" font-size="26" letter-spacing="-1.2" fill="#12141F">1K</text><circle cx="57" cy="9" r="6.5" fill="#8B7CF6"></circle><circle cx="57" cy="9" r="2.2" fill="#F2F3F8"></circle></svg>
+    <span>Master <span style="color:#BFEF5A">1000</span></span>
+  </a>
+  <div class="navlinks"><a href="/privacy">Privacy</a><a href="/terms" class="on">Terms</a><a href="/support.html">Support</a></div>
+</div></div>
 <div class="wrap">
-<nav>
-  <a class="brand" href="/"><span class="mark">1000</span> Master 1000</a>
-  <a href="/privacy">Privacy</a>
-  <a href="/terms" class="on">Terms</a>
-  <a href="/support.html">Support</a>
-</nav>
 <a class="langswitch" href="/he/terms" lang="he" dir="rtl">עברית ←</a>
 <h1>Terms of Use — Master 1000</h1>
-<p><strong>Effective date and last updated:</strong> July 13, 2026</p>
-<p>These Terms of Use (“<strong>Terms</strong>”) form a binding agreement between you and <strong>Shaked Yizhak</strong>, an Israeli entity operated by <strong>Shaked Yizhak</strong> (“<strong>Master 1000</strong>,” “<strong>we</strong>,” “<strong>us</strong>,” or “<strong>our</strong>”), regarding your access to and use of <strong>Master 1000 — Learn any language, fast!</strong>, our websites, content, subscriptions, and related services (collectively, the “<strong>Services</strong>”).</p>
+<p><strong>Effective date and last updated:</strong> August 11, 2026</p>
+<p>These Terms of Use (“<strong>Terms</strong>”) form a binding agreement between you and <strong>Shaked Yizhak</strong>, an Israeli sole trader trading as <strong>Master 1000</strong> (“<strong>Master 1000</strong>,” “<strong>we</strong>,” “<strong>us</strong>,” or “<strong>our</strong>”), regarding your access to and use of <strong>Master 1000 — Learn any language, fast!</strong>, our websites, content, subscriptions, and related services (collectively, the “<strong>Services</strong>”).</p>
 <p><strong>Provider details</strong></p>
 <ul>
 <li>Legal name: Shaked Yizhak</li>
@@ -81,7 +74,7 @@
 <li>100-sentence levels or milestones;</li>
 <li>word-ordering, listening, and speaking exercises;</li>
 <li>Text-to-Speech playback;</li>
-<li>Speak mode with on-device speech recognition;</li>
+<li>Speak mode with online speech processing through the providers described in the Privacy Policy and an on-device speech-processing fallback when available offline;</li>
 <li>“Smart Recall” spaced-review scheduling;</li>
 <li>mastery scores, XP, streaks, goals, statistics, and forecasts;</li>
 <li>mastery exams;</li>
@@ -107,7 +100,9 @@
 <p>You may report suspected errors to <strong><a href="mailto:Shaked54321@gmail.com">Shaked54321@gmail.com</a></strong>. We are not required to adopt every suggested change.</p>
 <h2>5. Accounts</h2>
 <h3>5.1 Registered accounts</h3>
-<p>You may register using an email address and name, Google Sign-In, or Sign in with Apple. You agree to provide accurate information and keep it reasonably current.</p>
+<p>You may create or sign in to a registered account using Sign in with Apple or Google Sign-In.</p>
+<p>For a registered account, we may receive your name and email address from the sign-in provider to the extent you authorize that provider to share them with us.</p>
+<p>You agree to provide accurate information and keep it reasonably current.</p>
 <p>You are responsible for:</p>
 <ul>
 <li>maintaining the confidentiality of your credentials;</li>
@@ -117,8 +112,11 @@
 </ul>
 <p>You may not create accounts using another person’s identity or use an account you are not authorized to access.</p>
 <h3>5.2 Guest mode</h3>
-<p>Guest mode may allow limited use without a cloud account. Guest learning data is stored locally and may be lost if you uninstall the App, clear its data, reset or replace the device, or experience device failure.</p>
-<p>We do not promise recovery, synchronization, or transfer of guest data unless the App expressly provides a migration function.</p>
+<p>Guest mode uses an anonymous authentication account.</p>
+<p>Core guest learning progress is stored locally on the device.</p>
+<p>Server-backed features, including online Speak mode and first-party analytics where enabled, may process information server-side as described in the Privacy Policy.</p>
+<p>Local guest information may be lost if you uninstall the App, clear its data, reset or replace the device or experience device failure.</p>
+<p>We do not promise recovery, synchronization or transfer of locally stored guest learning data unless the App expressly provides such functionality.</p>
 <h3>5.3 One user; no account resale</h3>
 <p>Unless a plan expressly permits family, classroom, or organizational use, an account and purchase are personal to one user. You may not sell, rent, sublicense, transfer, or commercially share an account.</p>
 <h3>5.4 Account deletion</h3>
@@ -144,11 +142,15 @@
 <p>You retain rights you may have in information you submit, such as support messages. You grant us a worldwide, non-exclusive, royalty-free license to host, reproduce, transmit, and process that information only as reasonably necessary to provide, secure, support, and improve the Services or comply with law.</p>
 <p>Recognized speech text, exercise answers, and learning records may be processed to provide and personalize your learning experience as described in the Privacy Policy.</p>
 <p>If you voluntarily provide product ideas or feedback, you agree that we may use them without restriction or compensation, provided we do not publicly identify you without permission.</p>
-<h2>9. Microphone, speech recognition, and Text-to-Speech</h2>
-<p>Speak mode requires microphone permission. The released App is intended to use Apple’s on-device speech-recognition capability, save only recognized text and scoring data, and not retain raw microphone audio.</p>
-<p>On-device recognition may be unavailable for some devices or languages. Speak mode may be disabled or perform differently in those circumstances. Recognition and pronunciation scores may be inaccurate and should not be treated as professional phonetic assessment.</p>
-<p>Text-to-Speech voices are generated through system or licensed technologies. Voice availability, pronunciation, speed, quality, and accents may change with the operating system and language package.</p>
-<p>You must not use Speak mode to record another person without lawful permission.</p>
+<h2>9. Speak Mode and Speech Processing</h2>
+<p>Speak mode allows you to practise pronunciation by recording a short spoken sentence.</p>
+<p>When Speak mode is used online, the recording is transmitted securely through our Supabase infrastructure to Microsoft Azure AI Speech or OpenAI, depending on the language and scoring mode, for transcription and/or pronunciation assessment.</p>
+<p>The audio recording is processed for the request and is not retained by Master 1000 after processing.</p>
+<p>We may store the resulting transcript, applicable pronunciation and per-word scores, technical information and other speaking-attempt information as described in the Privacy Policy.</p>
+<p>When an offline on-device speech-processing option is available, the App may use Apple’s on-device Speech framework instead, in which case the recording does not leave the device.</p>
+<p>We do not use speech recordings to create voiceprints, speaker embeddings or reusable biometric templates, identify or authenticate users, train models or deliver advertising.</p>
+<p>Your use of online Speak mode is also subject to microphone permission and any additional disclosure or permission presented by the App before third-party online speech processing begins.</p>
+<p>Text-to-Speech playback is separate from recording your voice and may use Apple system technologies or other licensed voice technologies.</p>
 <h2>10. Free access and Premium access</h2>
 <h3>10.1 Free level</h3>
 <p>Level 1, containing up to 100 sentences, is intended to be available without a recurring payment. We may still require compliance with these Terms and may change non-core presentation, exercise availability, or technical requirements. We will not retroactively charge you merely for previously using the free level.</p>
@@ -212,7 +214,7 @@
 <li>use bots, crawlers, scripts, automation, or data-extraction tools without written permission;</li>
 <li>resell, rent, sublicense, distribute, mirror, frame, or commercially exploit the Services;</li>
 <li>upload malware, interfere with infrastructure, test vulnerabilities without authorization, or overload the Services;</li>
-<li>impersonate another person, create fraudulent accounts, or manipulate progress, certificates, purchases, or referral systems;</li>
+<li>impersonate another person, create fraudulent accounts, or manipulate learning progress, certificates, subscription status or purchases;</li>
 <li>use the Services to harass, threaten, discriminate, defraud, or infringe intellectual property;</li>
 <li>attempt to obtain another user’s credentials or data;</li>
 <li>record another person through Speak mode without lawful permission;</li>
@@ -221,9 +223,18 @@
 </ol>
 <p>We may investigate suspected misuse and suspend access where reasonably necessary.</p>
 <h2>14. Third-party services and terms</h2>
-<p>The Services rely on third-party platforms and providers, including Apple, Google, Supabase, RevenueCat, and diagnostic or hosting providers.</p>
-<p>Your use of those services may be governed by separate terms. You agree to comply with applicable third-party terms, including Apple Media Services terms, App Store usage rules, Apple ID terms, and network/data-plan terms.</p>
-<p>We are not responsible for a third-party service’s independent acts, outages, account decisions, policy changes, or data practices, but we remain responsible where applicable law makes us responsible.</p>
+<p>The Services rely on third-party platforms and providers including:</p>
+<ul>
+<li>Apple for App Store billing, Sign in with Apple, push-notification infrastructure and certain on-device technologies;</li>
+<li>Google for Google Sign-In;</li>
+<li>Supabase for authentication, database services, Edge Functions and first-party analytics infrastructure;</li>
+<li>RevenueCat for subscription entitlement management;</li>
+<li>Microsoft Azure AI Speech for certain online speech-transcription and pronunciation-assessment requests; and</li>
+<li>OpenAI for certain online speech-to-text requests.</li>
+</ul>
+<p>Your use of those services may also be subject to the applicable third party’s terms and privacy practices.</p>
+<p>The personal-information processing performed through these providers is described in our Privacy Policy.</p>
+<p>We are not responsible for a third party’s independent acts, outages, account decisions or policy changes, except to the extent applicable law makes us responsible.</p>
 <h2>15. Availability, maintenance, and changes</h2>
 <p>We aim to provide a reliable service but do not guarantee uninterrupted or error-free operation. The Services may be unavailable due to:</p>
 <ul>

@@ -9,56 +9,49 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#0B0C13; --card:#12141F; --text:#F2F3F8; --muted:#9CA1BC; --lime:#9CD63E; --purple:#8B7CF6; --border:#23273A; }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { background:var(--bg); color:var(--text); font-family:'Outfit','Heebo',-apple-system,'Segoe UI',Roboto,sans-serif; line-height:1.7; }
-  .wrap { max-width:840px; margin:0 auto; padding:44px 22px 80px; }
-  nav { display:flex; align-items:center; gap:16px; margin-bottom:40px; flex-wrap:wrap; }
-  nav .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; color:var(--text); text-decoration:none; margin-inline-end:auto; }
-  nav a { color:var(--muted); text-decoration:none; font-weight:600; font-size:14px; }
-  nav a:hover, nav a.on, nav a:focus-visible { color:var(--lime); outline:none; }
-  a:focus-visible { outline:2px solid var(--lime); outline-offset:2px; border-radius:4px; }
-  .mark { width:34px; height:26px; background:var(--lime); border-radius:8px; position:relative; display:flex; align-items:center; justify-content:center; color:#12141F; font-weight:800; font-size:11px; }
-  .mark::after { content:''; position:absolute; inset-inline-start:5px; bottom:-6px; border:6px solid transparent; border-top-color:var(--lime); border-inline-start-color:var(--lime); }
-  h1 { font-size:29px; font-weight:800; letter-spacing:-.01em; margin:6px 0 14px; }
-  h2 { font-size:18px; font-weight:800; margin:32px 0 8px; color:var(--lime); }
-  h3 { font-size:15.5px; font-weight:800; margin:22px 0 6px; }
-  p { margin:10px 0; color:#D5D8E4; font-size:15px; }
-  ul, ol { margin:10px 0; padding-inline-start:24px; color:#D5D8E4; font-size:15px; }
-  li { margin:5px 0; }
-  a { color:var(--purple); }
-  strong { color:var(--text); }
-  .tablewrap { overflow-x:auto; margin:14px 0; border:1px solid var(--border); border-radius:12px; }
-  table { border-collapse:collapse; width:100%; min-width:560px; font-size:13.5px; }
-  th, td { text-align:start; padding:10px 12px; border-bottom:1px solid var(--border); color:#D5D8E4; vertical-align:top; }
-  th { color:var(--text); background:var(--card); font-weight:700; }
-  tr:last-child td { border-bottom:none; }
-  .langswitch { display:inline-block; margin-bottom:8px; font-weight:700; font-size:13px; }
-  footer { margin-top:56px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:12.5px; line-height:2; }
-  footer a { color:var(--muted); margin-inline-end:14px; }
-  footer a:hover { color:var(--lime); }
-  .hero { text-align:center; padding:40px 0 10px; }
-  .hero h1 { font-size:40px; }
-  .hero p { font-size:17px; color:var(--muted); max-width:460px; margin:14px auto; }
-  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:34px; }
-  .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:22px; text-decoration:none; transition:border-color .15s; }
-  .card:hover { border-color:var(--lime); }
-  .card h3 { color:var(--text); font-size:16px; font-weight:800; margin:0 0 6px; }
-  .card p { font-size:13px; margin:0; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#0B0C13;color:#F2F3F8;font-family:'Heebo','Outfit',-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.7}
+  .topnav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(11,12,19,.72);border-bottom:1px solid rgba(35,39,58,.7)}
+  .topnav-in{max-width:760px;margin:0 auto;padding:15px 28px;display:flex;align-items:center;gap:11px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+  .brand span{font-weight:800;font-size:16px;color:#F2F3F8}
+  .navlinks{margin-inline-start:auto;display:flex;gap:22px}
+  .navlinks a{color:#9CA1BC;text-decoration:none;font-weight:600;font-size:14px}
+  .navlinks a.on,.navlinks a:hover{color:#F2F3F8}
+  .wrap{max-width:760px;margin:0 auto;padding:56px 28px 90px}
+  a{color:#BFEF5A;text-decoration:none}a:hover{color:#8B7CF6}
+  a:focus-visible{outline:2px solid #BFEF5A;outline-offset:2px;border-radius:4px}
+  h1{font-weight:800;font-size:36px;letter-spacing:-.02em;margin:0 0 10px}
+  h2{font-weight:800;font-size:19px;letter-spacing:-.01em;margin:34px 0 10px;color:#F2F3F8}
+  h3{font-weight:800;font-size:15.5px;margin:22px 0 6px;color:#F2F3F8}
+  p{margin:0 0 12px;color:#9CA1BC;font-size:14.5px;font-weight:400;line-height:1.75}
+  ul,ol{margin:10px 0;padding-inline-start:22px;color:#9CA1BC;font-size:14.5px}
+  li{margin:6px 0;line-height:1.75}
+  strong{color:#F2F3F8;font-weight:700}
+  .tablewrap{overflow-x:auto;margin:14px 0;border:1px solid #23273A;border-radius:12px}
+  table{border-collapse:collapse;width:100%;min-width:560px;font-size:13px}
+  th,td{text-align:start;padding:10px 12px;border-bottom:1px solid #23273A;color:#9CA1BC;vertical-align:top}
+  th{color:#F2F3F8;background:#12141F;font-weight:700}
+  tr:last-child td{border-bottom:none}
+  .langswitch{display:inline-block;margin-bottom:8px;font-weight:700;font-size:13px}
+  footer{margin-top:44px;padding-top:22px;border-top:1px solid #1A1D2B;color:#6E7391;font-size:12.5px;line-height:2}
+  footer a{color:#9CA1BC;margin-inline-end:14px}
+  footer a:hover{color:#BFEF5A}
 </style>
 </head>
 <body>
+<div class="topnav"><div class="topnav-in">
+  <a class="brand" href="/">
+    <svg width="30" height="30" viewBox="0 0 68 68"><defs><linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D8FA82"></stop><stop offset=".6" stop-color="#BFEF5A"></stop><stop offset="1" stop-color="#9ED93B"></stop></linearGradient></defs><path d="M34 4 c17 0 28 10.5 28 26 c0 15.5 -11 26 -28 26 h-8 l-11.5 9.8 q-2.8 2.4 -2.8 -1.2 v-13.4 c-6 -4.8 -9.7 -12 -9.7 -21.2 c0 -15.5 11 -26 32 -26 z" fill="url(#pl)"></path><text x="33" y="40" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="900" font-size="26" letter-spacing="-1.2" fill="#12141F">1K</text><circle cx="57" cy="9" r="6.5" fill="#8B7CF6"></circle><circle cx="57" cy="9" r="2.2" fill="#F2F3F8"></circle></svg>
+    <span>Master <span style="color:#BFEF5A">1000</span></span>
+  </a>
+  <div class="navlinks"><a href="/he/privacy">פרטיות</a><a href="/he/terms" class="on">תנאים</a></div>
+</div></div>
 <div class="wrap">
-<nav>
-  <a class="brand" href="/"><span class="mark">1000</span> Master 1000</a>
-  <a href="/privacy">Privacy</a>
-  <a href="/terms" class="on">Terms</a>
-  <a href="/support.html">Support</a>
-</nav>
 <a class="langswitch" href="/terms" lang="en" dir="ltr">→ English</a>
 <h1>תקנון ותנאי שימוש — Master 1000</h1>
-<p><strong>תאריך תחילה ועדכון אחרון: 13 ביולי 2026</strong></p>
-<p>תנאי שימוש אלה (“<strong>התנאים</strong>”) מהווים הסכם מחייב ביניכם לבין <strong>Shaked Yizhak</strong>, ישות ישראלית המופעלת בידי <strong>שקד יצחק</strong> (“<strong>Master 1000</strong>”, “<strong>אנחנו</strong>”, “<strong>אותנו</strong>” או “<strong>שלנו</strong>”), בקשר לגישה ולשימוש ב‑<strong>Master 1000 — Learn any language, fast!</strong>, באתר, בתוכן, ברכישות ובשירותים הנלווים (יחד: “<strong>השירותים</strong>”).</p>
+<p><strong>תאריך תחילה ועדכון אחרון: 11 באוגוסט 2026</strong></p>
+<p>תנאי שימוש אלה (“<strong>התנאים</strong>”) מהווים הסכם מחייב ביניכם לבין <strong>שקד יצחק</strong>, עוסק יחיד בישראל הפועל בשם <strong>Master 1000</strong> (“<strong>Master 1000</strong>”, “<strong>אנחנו</strong>”, “<strong>אותנו</strong>” או “<strong>שלנו</strong>”), בקשר לגישה ולשימוש ב‑<strong>Master 1000 — Learn any language, fast!</strong>, באתר, בתוכן, ברכישות ובשירותים הנלווים (יחד: “<strong>השירותים</strong>”).</p>
 <p><strong>פרטי הספק</strong></p>
 <ul>
 <li>שם משפטי: Shaked Yizhak</li>
@@ -80,7 +73,7 @@
 <li>רמות או אבני דרך של 100 משפטים;</li>
 <li>תרגילי סידור מילים, האזנה ודיבור;</li>
 <li>Text‑to‑Speech;</li>
-<li>מצב דיבור עם זיהוי מקומי;</li>
+<li>מצב דיבור הכולל עיבוד דיבור מקוון באמצעות הספקים המתוארים במדיניות הפרטיות, וכן מנגנון גיבוי לעיבוד דיבור על גבי המכשיר כאשר הוא זמין במצב לא מקוון;</li>
 <li>Smart Recall לחזרות מרווחות;</li>
 <li>ציוני שליטה, XP, רצפים, יעדים, סטטיסטיקות ותחזיות;</li>
 <li>מבחני שליטה;</li>
@@ -99,12 +92,17 @@
 <p>ניתן לדווח על טעות ל‑<strong><a href="mailto:Shaked54321@gmail.com">Shaked54321@gmail.com</a></strong>.</p>
 <h2>5. חשבונות</h2>
 <h3>5.1 חשבון רשום</h3>
-<p>ניתן להירשם באמצעות דוא״ל ושם, Google Sign‑In או Sign in with Apple. יש למסור מידע נכון ולעדכנו באופן סביר.</p>
+<p>ניתן ליצור חשבון רשום או להתחבר אליו באמצעות Sign in with Apple או Google Sign-In.</p>
+<p>עבור חשבון רשום אנו עשויים לקבל מספק ההתחברות את שמכם וכתובת הדוא״ל שלכם, במידה שאישרתם לספק לשתף מידע זה איתנו.</p>
+<p>יש למסור מידע נכון ולעדכנו באופן סביר.</p>
 <p>אתם אחראים לשמירת הסודיות והאבטחה של פרטי ההתחברות, המכשיר, הדוא״ל, Apple ID וחשבון Google, ולפעילות בחשבון אלא אם נגרמה מהפרה שלנו.</p>
 <p>אין לפתוח חשבון בזהות אדם אחר או להשתמש בחשבון ללא הרשאה.</p>
 <h3>5.2 מצב אורח</h3>
-<p>במצב אורח הנתונים נשמרים מקומית ועלולים להימחק במחיקת האפליקציה, ניקוי נתונים, החלפת מכשיר, איפוס או תקלה.</p>
-<p>איננו מתחייבים לשחזור או להעברה של נתוני אורח, אלא אם האפליקציה מציגה פונקציית העברה מפורשת.</p>
+<p>מצב אורח משתמש בחשבון אימות אנונימי.</p>
+<p>התקדמות הלמידה העיקרית של משתמש אורח נשמרת באופן מקומי במכשיר.</p>
+<p>תכונות המבוססות על השרת, לרבות מצב הדיבור המקוון וניתוח שימוש פנימי כאשר הוא מופעל, עשויות לעבד מידע בצד השרת כמפורט במדיניות הפרטיות.</p>
+<p>מידע מקומי של משתמש אורח עשוי ללכת לאיבוד במקרה של הסרת האפליקציה, מחיקת הנתונים, איפוס או החלפת המכשיר או תקלה במכשיר.</p>
+<p>איננו מתחייבים לשחזור, סנכרון או העברה של נתוני למידה מקומיים של אורח, אלא אם האפליקציה מספקת פונקציונליות כזו במפורש.</p>
 <h3>5.3 שימוש אישי</h3>
 <p>אלא אם תוכנית מסוימת מאפשרת משפחה, כיתה או ארגון, החשבון והרכישה מיועדים למשתמש אחד. אין למכור, להשכיר, להעביר, לתת רישיון משנה או לשתף מסחרית חשבון.</p>
 <h3>5.4 מחיקת חשבון</h3>
@@ -129,11 +127,15 @@
 <p>אתם שומרים על זכויותיכם במידע שתשלחו. אתם מעניקים לנו רישיון לא בלעדי וללא תמלוגים לאחסן, לשכפל, להעביר ולעבד מידע זה רק ככל שנדרש לספק, לאבטח, לתמוך ולשפר את השירות או לציית לדין.</p>
 <p>טקסט דיבור, תשובות ונתוני למידה יעובדו לפי מדיניות הפרטיות.</p>
 <p>משוב ורעיונות שנמסרו מרצון ניתנים לשימוש ללא תמורה, בלי שנזהה אתכם בפומבי ללא רשות.</p>
-<h2>9. מיקרופון, זיהוי דיבור ו‑Text‑to‑Speech</h2>
-<p>מצב הדיבור דורש הרשאת מיקרופון. האפליקציה המופצת מיועדת להשתמש בזיהוי מקומי של Apple, לשמור טקסט וציון בלבד ולא לשמור אודיו גולמי.</p>
-<p>הזיהוי המקומי עשוי לא להיות זמין בכל מכשיר או שפה. הציון עשוי להיות שגוי ואינו הערכה פונטית מקצועית.</p>
-<p>קולות Text‑to‑Speech מגיעים מטכנולוגיית מערכת או רישיון. זמינות, מבטא, מהירות ואיכות עשויים להשתנות.</p>
-<p>אין להקליט אדם אחר ללא הרשאה חוקית.</p>
+<h2>9. מצב דיבור ועיבוד דיבור</h2>
+<p>מצב הדיבור מאפשר לכם לתרגל הגייה באמצעות הקלטה קצרה של משפט מדובר.</p>
+<p>כאשר משתמשים במצב הדיבור באופן מקוון, ההקלטה מועברת באופן מאובטח דרך תשתית Supabase שלנו אל Microsoft Azure AI Speech או אל OpenAI, בהתאם לשפה ולמצב הניקוד, לצורך תמלול ו/או הערכת הגייה.</p>
+<p>הקלטת האודיו מעובדת לצורך הבקשה ואינה נשמרת על-ידי Master 1000 לאחר העיבוד.</p>
+<p>אנו עשויים לשמור את התמלול שהתקבל, ציוני הגייה וציונים ברמת מילה כאשר רלוונטי, מידע טכני ומידע נוסף על ניסיון הדיבור, כמפורט במדיניות הפרטיות.</p>
+<p>כאשר קיימת אפשרות לעיבוד דיבור לא מקוון על גבי המכשיר, האפליקציה עשויה להשתמש ב-Apple Speech על גבי המכשיר, ובמקרה כזה ההקלטה אינה יוצאת מהמכשיר.</p>
+<p>איננו משתמשים בהקלטות דיבור ליצירת טביעות קול, speaker embeddings או תבניות ביומטריות לשימוש חוזר, לזיהוי או אימות משתמשים, לאימון מודלים או לפרסום.</p>
+<p>השימוש במצב הדיבור המקוון כפוף גם להרשאת המיקרופון ולכל גילוי או הרשאה נוספים שיוצגו על-ידי האפליקציה לפני תחילת עיבוד הדיבור המקוון באמצעות צד שלישי.</p>
+<p>השמעת Text-to-Speech נפרדת מהקלטת קולכם ועשויה להשתמש בטכנולוגיות מערכת של Apple או בטכנולוגיות קול אחרות הניתנות ברישיון.</p>
 <h2>10. גישה חינמית ו‑Premium</h2>
 <h3>10.1 רמה חינמית</h3>
 <p>רמה 1, עד 100 משפטים, מיועדת להיות זמינה ללא תשלום חוזר. השימוש עדיין כפוף לתנאים.</p>
@@ -197,7 +199,7 @@
 <li>להשתמש בבוט, crawler, script, automation או כלי חילוץ ללא אישור;</li>
 <li>למכור, להשכיר, להפיץ, למסגר או לנצל מסחרית;</li>
 <li>להחדיר נוזקה, להפריע לתשתית או לבדוק חולשה ללא אישור;</li>
-<li>להתחזות, לזייף חשבון או לתמרן התקדמות, תעודה או רכישה;</li>
+<li>להתחזות לאדם אחר, ליצור חשבונות במרמה או לבצע מניפולציה בהתקדמות הלמידה, בתעודות, במצב המנוי או ברכישות;</li>
 <li>להטריד, לאיים, להונות או להפר קניין רוחני;</li>
 <li>לנסות להשיג חשבון או מידע של אחר;</li>
 <li>להקליט אדם אחר ללא רשות חוקית;</li>
@@ -205,10 +207,19 @@
 <li>להסיר הודעות קנייניות.</li>
 </ol>
 <p>אנו רשאים לחקור ולהשעות שימוש חשוד.</p>
-<h2>14. שירותי צד שלישי</h2>
-<p>השירותים נשענים על Apple, Google, Supabase, RevenueCat וספקי אבחון ואירוח.</p>
-<p>השימוש בהם עשוי להיות כפוף לתנאים נפרדים. עליכם לציית לתנאי Apple Media Services, כללי App Store, Apple ID ותוכנית הגלישה.</p>
-<p>איננו אחראים לפעולות עצמאיות, השבתות, החלטות חשבון או מדיניות של צד שלישי, למעט אחריות שאי אפשר לשלול בדין.</p>
+<h2>14. שירותי צד שלישי ותנאיהם</h2>
+<p>השירותים מסתמכים על פלטפורמות וספקי צד שלישי, לרבות:</p>
+<ul>
+<li>Apple לצורך חיוב דרך App Store, ‏Sign in with Apple, תשתית התראות Push וטכנולוגיות מסוימות על גבי המכשיר;</li>
+<li>Google לצורך Google Sign-In;</li>
+<li>Supabase לצורך אימות, מסדי נתונים, Edge Functions ותשתית ניתוח השימוש הפנימית;</li>
+<li>RevenueCat לצורך ניהול זכאות למנויים;</li>
+<li>Microsoft Azure AI Speech לצורך בקשות מסוימות של תמלול והערכת הגייה מקוונים; וכן</li>
+<li>OpenAI לצורך בקשות מסוימות של תמלול דיבור מקוון.</li>
+</ul>
+<p>השימוש בשירותים אלה עשוי להיות כפוף גם לתנאים ולמדיניות הפרטיות של הצד השלישי הרלוונטי.</p>
+<p>עיבוד המידע האישי באמצעות ספקים אלה מתואר במדיניות הפרטיות שלנו.</p>
+<p>איננו אחראים לפעולות עצמאיות, השבתות, החלטות לגבי חשבונות או שינויי מדיניות של צד שלישי, למעט במידה שהדין החל מטיל עלינו אחריות.</p>
 <h2>15. זמינות, תחזוקה ושינויים</h2>
 <p>איננו מתחייבים לפעילות רציפה וללא שגיאות. ייתכנו השבתות עקב תחזוקה, אינטרנט, ספקים, אבטחה, דין, חוסר תאימות או אירוע שמעבר לשליטתנו.</p>
 <p>ייתכן שנדרוש עדכון אפליקציה או מערכת הפעלה. אי‑התקנת עדכון עלולה לפגוע בתפקוד או באבטחה.</p>
