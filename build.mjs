@@ -131,13 +131,14 @@ const CSS = {
   li{margin:6px 0;line-height:1.7}
   strong{color:#F2F3F8;font-weight:700}
   .tablewrap{overflow-x:auto;margin:14px 0;border:1px solid #23273A;border-radius:12px}
-  table{border-collapse:collapse;width:100%;min-width:560px;font-size:13px}
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  table:has(th:nth-child(3)){min-width:560px}
   th,td{text-align:start;padding:10px 12px;border-bottom:1px solid #23273A;color:#9CA1BC;vertical-align:top}
   th{color:#F2F3F8;background:#12141F;font-weight:700}
   tr:last-child td{border-bottom:none}
   .langswitch{display:inline-block;margin-bottom:8px;font-weight:700;font-size:13px}
   footer{margin-top:44px;padding-top:22px;border-top:1px solid #1A1D2B;color:#6E7391;font-size:12.5px;line-height:2}
-  footer a{color:#9CA1BC;margin-inline-end:14px}
+  footer a{color:#9CA1BC;margin-inline-end:14px;display:inline-block}
   footer a:hover{color:#BFEF5A}
 `,
   he: `
@@ -161,13 +162,14 @@ const CSS = {
   li{margin:6px 0;line-height:1.75}
   strong{color:#F2F3F8;font-weight:700}
   .tablewrap{overflow-x:auto;margin:14px 0;border:1px solid #23273A;border-radius:12px}
-  table{border-collapse:collapse;width:100%;min-width:560px;font-size:13px}
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  table:has(th:nth-child(3)){min-width:560px}
   th,td{text-align:start;padding:10px 12px;border-bottom:1px solid #23273A;color:#9CA1BC;vertical-align:top}
   th{color:#F2F3F8;background:#12141F;font-weight:700}
   tr:last-child td{border-bottom:none}
   .langswitch{display:inline-block;margin-bottom:8px;font-weight:700;font-size:13px}
   footer{margin-top:44px;padding-top:22px;border-top:1px solid #1A1D2B;color:#6E7391;font-size:12.5px;line-height:2}
-  footer a{color:#9CA1BC;margin-inline-end:14px}
+  footer a{color:#9CA1BC;margin-inline-end:14px;display:inline-block}
   footer a:hover{color:#BFEF5A}
 `,
 };
@@ -181,13 +183,10 @@ const NAV = {
 };
 
 const FOOTER_LINKS = `
-  <a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="/he/privacy">מדיניות פרטיות</a><a href="/he/terms">תנאי שימוש</a><a href="/support.html">Support</a>
+  <a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="/he/privacy">מדיניות פרטיות</a><a href="/he/terms">תנאי שימוש</a><a href="/support.html">Support</a><a href="/cancel.html">Cancel a subscription · ביטול עסקה</a>
   <br>© ${new Date().getFullYear()} Shaked Yizhak (Master 1000) · <a href="mailto:Shaked54321@gmail.com">Shaked54321@gmail.com</a>`;
 
 function page({ title, desc, lang, dir, canonical, active, langSwitch, body }) {
-  const fonts = lang === "he"
-    ? "family=Heebo:wght@400;600;800&family=Outfit:wght@400;600;800"
-    : "family=Outfit:wght@400;600;800";
   return `<!doctype html>
 <html lang="${lang}" dir="${dir}">
 <head>
@@ -196,8 +195,7 @@ function page({ title, desc, lang, dir, canonical, active, langSwitch, body }) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${canonical}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?${fonts}&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>${CSS[lang] ?? CSS.en}</style>
 </head>
 <body>
@@ -284,19 +282,53 @@ const support = `
 <h2>Contact us</h2>
 <p>Email: Shaked54321@gmail.com — include your device model, iOS version, and a short description (screenshots help).</p>
 <h2>How do I manage or cancel my subscription?</h2>
-<p>Subscriptions are handled by Apple. Open <strong>Settings → your name → Subscriptions</strong> on your iPhone, or use "Restore Purchases" inside the app's Premium screen. Deleting the app or your account does not cancel an Apple subscription.</p>
+<p>Subscriptions are handled by Apple. Open <strong>Settings → your name → Subscriptions</strong> on your iPhone, or use "Restore Purchases" inside the app's Premium screen. Deleting the app or your account does not cancel an Apple subscription. You can also send us a cancellation notice by email — see <a href="/cancel.html">Cancel a subscription</a>.</p>
 <h2>Speak mode can't hear me</h2>
 <p>Make sure the app has microphone permission (<strong>Settings → Master 1000 → Microphone</strong>), hold the mic button while you speak, and release when you finish. In Auto mode, wait for the chime before speaking.</p>
 <h2>How do I delete my account and data?</h2>
-<p>Profile → Settings → Delete account, or email Shaked54321@gmail.com. See our <a href="/privacy">Privacy Policy</a> for details and timelines.</p>
+<p>Profile → Settings → Delete account, or email Shaked54321@gmail.com. Deletion happens right away; our <a href="/privacy">Privacy Policy</a> explains what is deleted and what is kept.</p>
 <h2>My progress didn't sync</h2>
-<p>Progress syncs when you're signed in with an account. Guest-mode progress lives only on your device — create an account from Profile to keep it safe.</p>`;
+<p>Progress is saved to our servers for guests and accounts alike. A guest account can't be recovered after you delete the app, so create a free account from Profile to keep your progress on any phone.</p>`;
 write('support.html', page({
   title: 'Support — Master 1000', desc: 'Get help with Master 1000: subscriptions, microphone, account deletion, sync.',
   lang: 'en', dir: 'ltr', canonical: `${SITE}/support.html`, active: 'support', body: md2htmlNoop(support),
 }));
 written.push('support.html');
 function md2htmlNoop(html) { return html; } // support body is already HTML
+
+// Dedicated cancellation page (Israeli Consumer Protection Law s.14ט), linked from
+// the homepage and every page footer. Details: Terms §12.1.
+const PHONE = COMMON['[PHONE NUMBER]'];
+const TEL = `<a href="tel:${PHONE.replace(/-/g, '')}" style="white-space:nowrap" dir="ltr">${PHONE}</a>`;
+const NOTICE = 'mailto:Shaked54321@gmail.com?subject=%D7%94%D7%95%D7%93%D7%A2%D7%AA%20%D7%91%D7%99%D7%98%D7%95%D7%9C%20%2F%20Cancellation%20notice&body=%D7%A9%D7%9D%20%2F%20Name%3A%0A%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%AA%D7%B4%D7%96%20%2F%20Israeli%20ID%20number%3A%0A%D7%9B%D7%AA%D7%95%D7%91%D7%AA%20%D7%94%D7%93%D7%95%D7%90%D7%B4%D7%9C%20%D7%A9%D7%9C%20%D7%94-Apple%20ID%20%2F%20Apple%20ID%20email%3A%0A'; // prefilled cancellation notice
+const SUBS = '<a href="https://apps.apple.com/account/subscriptions">';
+const cancel = `
+<div lang="he" dir="rtl">
+<h1>ביטול עסקה</h1>
+<p>אפשר לבטל מנוי Master 1000 בכל עת.</p>
+<h2>הדרך המהירה: באייפון</h2>
+<p><strong>הגדרות ← השם שלכם ← מינויים ← Master 1000 ← ביטול מינוי</strong> (או ${SUBS}פתחו את המינויים ישירות</a>). החידוש נעצר, וגישת Premium נשארת עד סוף התקופה ששולמה.</p>
+<h2>הודעת ביטול אלינו</h2>
+<p>אפשר גם לשלוח לנו הודעת ביטול <a href="${NOTICE}">בדוא״ל ל‑Shaked54321@gmail.com</a>, בטלפון ${TEL} או בדואר רשום (ורדון 75ב׳, ורדון 79535). נא לציין שם, מספר תעודת זהות, וכתובת הדוא״ל של ה‑Apple ID או של חשבון Master 1000. ההודעה נכנסת לתוקף בתוך 3 ימי עסקים (6 בדואר רשום); כל חיוב שייגבה אחרי מועד זה, וכן החלק היחסי של תשלום מראש בעד יתרת התקופה, יוחזרו לכם על ידינו.</p>
+<p>שימו לב: הודעה אלינו אינה מכבה את החידוש ב‑App Store, כי רק אתם או Apple יכולים לעשות זאת. אם Apple תחייב אחרי מועד הביטול, נחזיר לכם את הסכום.</p>
+<p>אפשר גם לבטל בתוך 14 ימים מיום הרכישה (או מיום קבלת פרטים אלה, לפי המאוחר), גם אם כבר התחלתם להשתמש ב‑Premium, ולקבל את הסכום ששילמתם בניכוי החלק בעד הזמן שכבר השתמשתם. הפרטים המלאים: סעיף 12.1 ב<a href="/he/terms">תנאי השימוש</a>.</p>
+</div>
+<hr style="border:0;border-top:1px solid #1A1D2B;margin:32px 0">
+<div lang="en" dir="ltr">
+<h1>Cancel a subscription</h1>
+<p>You can cancel a Master 1000 subscription at any time.</p>
+<h2>Quickest: on your iPhone</h2>
+<p><strong>Settings → your name → Subscriptions → Master 1000 → Cancel Subscription</strong> (or ${SUBS}open your subscriptions directly</a>). Renewal stops, and Premium stays available until the end of the period already paid for.</p>
+<h2>A cancellation notice to us</h2>
+<p>You can also send us a cancellation notice <a href="${NOTICE}">by email to Shaked54321@gmail.com</a>, by phone at ${TEL} or by registered mail (Vardon 75B, Vardon, 79535, Israel). Please include your name, your Israeli ID number (if you have one) and the email address of your Apple ID or Master 1000 account. A notice takes effect within 3 business days (6 by registered mail). We refund any charge made after that date, and the unused part of any payment made in advance, ourselves.</p>
+<p>Please note: a notice to us does not turn off renewal in the App Store, because only you or Apple can do that. If Apple charges you after the cancellation date, we refund it.</p>
+<p>You may also cancel within 14 days of the purchase (or of receiving these details, if later), even if you have started using Premium, and get back what you paid less the part for the time you already used. Full details: section 12.1 of the <a href="/terms">Terms of Use</a>.</p>
+</div>`;
+write('cancel.html', page({
+  title: 'Cancel a subscription — Master 1000', desc: 'How to cancel a Master 1000 subscription. ביטול עסקה.',
+  lang: 'he', dir: 'rtl', canonical: `${SITE}/cancel.html`, active: 'cancel', body: md2htmlNoop(cancel),
+}));
+written.push('cancel.html');
 
 // ── validation: no unresolved placeholders in any public output ──
 const offenders = [];

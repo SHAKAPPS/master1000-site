@@ -6,8 +6,7 @@
 <title>Terms of Use — Master 1000</title>
 <meta name="description" content="The terms that govern your use of Master 1000, including subscriptions.">
 <link rel="canonical" href="https://master1000-site.onrender.com/terms">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   body{background:#0B0C13;color:#F2F3F8;font-family:'Outfit','Heebo',-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.7}
@@ -29,13 +28,14 @@
   li{margin:6px 0;line-height:1.7}
   strong{color:#F2F3F8;font-weight:700}
   .tablewrap{overflow-x:auto;margin:14px 0;border:1px solid #23273A;border-radius:12px}
-  table{border-collapse:collapse;width:100%;min-width:560px;font-size:13px}
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  table:has(th:nth-child(3)){min-width:560px}
   th,td{text-align:start;padding:10px 12px;border-bottom:1px solid #23273A;color:#9CA1BC;vertical-align:top}
   th{color:#F2F3F8;background:#12141F;font-weight:700}
   tr:last-child td{border-bottom:none}
   .langswitch{display:inline-block;margin-bottom:8px;font-weight:700;font-size:13px}
   footer{margin-top:44px;padding-top:22px;border-top:1px solid #1A1D2B;color:#6E7391;font-size:12.5px;line-height:2}
-  footer a{color:#9CA1BC;margin-inline-end:14px}
+  footer a{color:#9CA1BC;margin-inline-end:14px;display:inline-block}
   footer a:hover{color:#BFEF5A}
 </style>
 </head>
@@ -50,7 +50,7 @@
 <div class="wrap">
 <a class="langswitch" href="/he/terms" lang="he" dir="rtl">עברית ←</a>
 <h1>Terms of Use — Master 1000</h1>
-<p><strong>Effective date and last updated:</strong> August 11, 2026</p>
+<p><strong>Effective date and last updated:</strong> November 29, 2026</p>
 <p>These Terms of Use (“<strong>Terms</strong>”) form a binding agreement between you and <strong>Shaked Yizhak</strong>, an Israeli sole trader trading as <strong>Master 1000</strong> (“<strong>Master 1000</strong>,” “<strong>we</strong>,” “<strong>us</strong>,” or “<strong>our</strong>”), regarding your access to and use of <strong>Master 1000 — Learn any language, fast!</strong>, our websites, content, subscriptions, and related services (collectively, the “<strong>Services</strong>”).</p>
 <p><strong>Provider details</strong></p>
 <ul>
@@ -74,7 +74,7 @@
 <li>100-sentence levels or milestones;</li>
 <li>word-ordering, listening, and speaking exercises;</li>
 <li>Text-to-Speech playback;</li>
-<li>Speak mode with online speech processing through the providers described in the Privacy Policy and an on-device speech-processing fallback when available offline;</li>
+<li>Speak mode with online speech processing through the providers described in the Privacy Policy, with Apple’s Speech recognition as a fallback when online checking is unavailable;</li>
 <li>“Smart Recall” spaced-review scheduling;</li>
 <li>mastery scores, XP, streaks, goals, statistics, and forecasts;</li>
 <li>mastery exams;</li>
@@ -113,14 +113,14 @@
 <p>You may not create accounts using another person’s identity or use an account you are not authorized to access.</p>
 <h3>5.2 Guest mode</h3>
 <p>Guest mode uses an anonymous authentication account.</p>
-<p>Core guest learning progress is stored locally on the device.</p>
+<p>Guest learning data is stored on the device and synchronized to our servers under an anonymous user ID, as described in the Privacy Policy. A guest account cannot be recovered after the App is deleted or reinstalled, so create an account to keep your progress across devices.</p>
 <p>Server-backed features, including online Speak mode and first-party analytics where enabled, may process information server-side as described in the Privacy Policy.</p>
 <p>Local guest information may be lost if you uninstall the App, clear its data, reset or replace the device or experience device failure.</p>
 <p>We do not promise recovery, synchronization or transfer of locally stored guest learning data unless the App expressly provides such functionality.</p>
 <h3>5.3 One user; no account resale</h3>
 <p>Unless a plan expressly permits family, classroom, or organizational use, an account and purchase are personal to one user. You may not sell, rent, sublicense, transfer, or commercially share an account.</p>
 <h3>5.4 Account deletion</h3>
-<p>You may initiate account deletion through <strong>Settings → Delete account</strong>. Cloud account data will be handled as described in the Privacy Policy.</p>
+<p>You may initiate account deletion through <strong>Profile → Settings → Delete account</strong>. Cloud account data will be handled as described in the Privacy Policy.</p>
 <p>Deleting the Master 1000 account does <strong>not</strong> cancel an Apple subscription or guarantee a refund. You must separately cancel any auto-renewing subscription through your Apple ID subscription settings.</p>
 <h2>6. Limited license</h2>
 <p>Subject to your compliance with these Terms, we grant you a limited, personal, non-exclusive, non-transferable, non-sublicensable, revocable license to install and use the App on Apple-branded products that you own or control, as permitted by the Apple Media Services Usage Rules, and to access the Services for personal, non-commercial language learning.</p>
@@ -144,10 +144,10 @@
 <p>If you voluntarily provide product ideas or feedback, you agree that we may use them without restriction or compensation, provided we do not publicly identify you without permission.</p>
 <h2>9. Speak Mode and Speech Processing</h2>
 <p>Speak mode allows you to practise pronunciation by recording a short spoken sentence.</p>
-<p>When Speak mode is used online, the recording is transmitted securely through our Supabase infrastructure to Microsoft Azure AI Speech or OpenAI, depending on the language and scoring mode, for transcription and/or pronunciation assessment.</p>
+<p>When Speak mode is used online, the recording is transmitted securely through our Supabase infrastructure to Microsoft Azure AI Speech, Groq or OpenAI, depending on the language and scoring mode, for transcription and/or pronunciation assessment.</p>
 <p>The audio recording is processed for the request and is not retained by Master 1000 after processing.</p>
 <p>We may store the resulting transcript, applicable pronunciation and per-word scores, technical information and other speaking-attempt information as described in the Privacy Policy.</p>
-<p>When an offline on-device speech-processing option is available, the App may use Apple’s on-device Speech framework instead, in which case the recording does not leave the device.</p>
+<p>If online checking is unavailable (for example, after the daily online-check limit is reached), the App may use Apple’s Speech recognition service instead; Apple may process that audio on the device or on Apple’s servers under Apple’s own terms.</p>
 <p>We do not use speech recordings to create voiceprints, speaker embeddings or reusable biometric templates, identify or authenticate users, train models or deliver advertising.</p>
 <p>Your use of online Speak mode is also subject to microphone permission and any additional disclosure or permission presented by the App before third-party online speech processing begins.</p>
 <p>Text-to-Speech playback is separate from recording your voice and may use Apple system technologies or other licensed voice technologies.</p>
@@ -173,9 +173,9 @@
 <li>payment is charged to your Apple ID at confirmation of purchase;</li>
 <li>a subscription automatically renews for the same duration unless auto-renewal is turned off at least 24 hours before the end of the current billing period;</li>
 <li>your Apple ID may be charged for renewal within 24 hours before the end of the current period at the renewal price displayed or lawfully communicated by Apple;</li>
-<li>you can manage or cancel the subscription in <strong>device Settings → Apple ID → Subscriptions</strong>;</li>
+<li>you can manage or cancel the subscription in <strong>iPhone Settings → your name → Subscriptions</strong>;</li>
 <li>deleting the App or your Master 1000 account does not cancel the subscription;</li>
-<li>cancellation takes effect at the end of the then-current paid period unless Apple states otherwise; and</li>
+<li>cancellation through the App Store takes effect at the end of the then-current paid period unless Apple states otherwise (consumers in Israel also have the rights in Section 12.1); and</li>
 <li>after cancellation or expiration, Premium access may end while the free level remains available.</li>
 </ul>
 <p>Apple’s billing records and subscription status control where there is a conflict with our local display.</p>
@@ -201,9 +201,18 @@
 <p>Prices may include or exclude taxes depending on storefront rules. Apple determines the billing currency, tax treatment, and final charged amount.</p>
 <h2>12. Refunds and billing disputes</h2>
 <p>Because Apple processes iOS purchases, refund requests and billing disputes must generally be submitted directly to Apple through Apple’s refund and billing-support process.</p>
-<p>We cannot guarantee a refund and may be unable to issue one directly for an App Store transaction. Apple decides refund eligibility under its policies and applicable law.</p>
+<p>Except as stated in Section 12.1, we cannot guarantee a refund and may be unable to issue one directly for an App Store transaction. Apple decides refund eligibility under its policies and applicable law.</p>
 <p>Nothing in these Terms limits a mandatory statutory refund, cancellation, conformity, or consumer right that cannot lawfully be waived.</p>
 <p>A Master 1000 account deletion request is not a refund request and does not cancel an Apple subscription.</p>
+<h3>12.1 Consumers in Israel — cancelling a transaction</h3>
+<ul>
+<li>You may cancel a subscription at any time. The quickest way is in your iPhone’s App Store settings (Settings → your name → Subscriptions). You may also give us a cancellation notice by email to <a href="mailto:Shaked54321@gmail.com">Shaked54321@gmail.com</a>, or by phone or registered mail to the details in Section 26. Please include your name, ID number and the email address of your Apple ID or Master 1000 account. We will confirm receipt and explain how to turn off renewal in the App Store, which only you or Apple can do. A summary is on our <a href="https://master1000-site.onrender.com/cancel.html">cancellation page</a>.</li>
+<li>A cancellation notice given to us takes effect within 3 business days of the day we receive it (6 business days if sent by registered mail), or on a later date you choose. We will not charge you for any period after that date: if Apple charges a renewal after that date, or you paid in advance for a period that continues after it, we will refund that charge, or the part of the payment for the remaining period, ourselves within 14 days of your request.</li>
+<li>You may also cancel a subscription within 14 days of the transaction (or of receiving these details, if later), even if you have started using Premium. You will be refunded what you paid, less the proportional part for the service received until cancellation.</li>
+<li>If you cancel in the App Store, renewal stops and Premium stays available until the end of the period already paid for. This does not limit your right to end the transaction earlier by notice to us.</li>
+<li>Refunds for App Store purchases are normally made by Apple (<a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>). If you are entitled to a refund under the Consumer Protection Law, 5741-1981, and Apple does not make it, we will pay it to you directly.</li>
+<li>Nothing in these Terms limits your rights under the Consumer Protection Law, 5741-1981, and its regulations.</li>
+</ul>
 <h2>13. Acceptable use</h2>
 <p>You agree not to:</p>
 <ol>
@@ -225,12 +234,12 @@
 <h2>14. Third-party services and terms</h2>
 <p>The Services rely on third-party platforms and providers including:</p>
 <ul>
-<li>Apple for App Store billing, Sign in with Apple, push-notification infrastructure and certain on-device technologies;</li>
+<li>Apple for App Store billing, Sign in with Apple, local notifications and speech recognition;</li>
 <li>Google for Google Sign-In;</li>
 <li>Supabase for authentication, database services, Edge Functions and first-party analytics infrastructure;</li>
 <li>RevenueCat for subscription entitlement management;</li>
 <li>Microsoft Azure AI Speech for certain online speech-transcription and pronunciation-assessment requests; and</li>
-<li>OpenAI for certain online speech-to-text requests.</li>
+<li>Groq and OpenAI for certain online speech-to-text requests.</li>
 </ul>
 <p>Your use of those services may also be subject to the applicable third party’s terms and privacy practices.</p>
 <p>The personal-information processing performed through these providers is described in our Privacy Policy.</p>
@@ -339,7 +348,7 @@
 <p>Email: <strong><a href="mailto:Shaked54321@gmail.com">Shaked54321@gmail.com</a></strong></p>
 <p>Telephone: <strong>+972-53-220-6866</strong></p>
 <footer>
-  <a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="/he/privacy">מדיניות פרטיות</a><a href="/he/terms">תנאי שימוש</a><a href="/support.html">Support</a>
+  <a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="/he/privacy">מדיניות פרטיות</a><a href="/he/terms">תנאי שימוש</a><a href="/support.html">Support</a><a href="/cancel.html">Cancel a subscription · ביטול עסקה</a>
   <br>© 2026 Shaked Yizhak (Master 1000) · <a href="mailto:Shaked54321@gmail.com">Shaked54321@gmail.com</a></footer>
 </div>
 </body>

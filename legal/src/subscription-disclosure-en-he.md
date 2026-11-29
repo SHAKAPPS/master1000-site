@@ -22,7 +22,7 @@ Payment will be charged to your Apple ID at confirmation of purchase. Monthly an
 
 The 7-day trial applies to eligible annual-plan users. Unless canceled at least 24 hours before the trial ends, it converts to the paid annual plan at the price shown at enrollment.
 
-Manage or cancel at **Settings → Apple ID → Subscriptions**. Deleting the App or your Master 1000 account does not cancel an Apple subscription. Use **Restore Purchases** to restore an eligible purchase.
+Manage or cancel at **iPhone Settings → your name → Subscriptions**. Deleting the App or your Master 1000 account does not cancel an Apple subscription. Use **Restore Purchases** to restore an eligible purchase.
 
 Lifetime Access is a one-time, non-renewing purchase for the commercially supported lifetime of the Master 1000 service, subject to the Terms of Use.
 
@@ -45,7 +45,7 @@ Lifetime Access is a one-time, non-renewing purchase for the commercially suppor
 
 הניסיון של 7 ימים חל על משתמשים זכאים במנוי השנתי. אם לא יבוטל לפחות 24 שעות לפני סיומו, הוא יומר למנוי שנתי בתשלום במחיר שהוצג בעת ההצטרפות.
 
-ניתן לנהל או לבטל דרך **Settings → Apple ID → Subscriptions**. מחיקת האפליקציה או חשבון Master 1000 אינה מבטלת מנוי Apple. ניתן להשתמש ב‑**Restore Purchases** לשחזור רכישה מתאימה.
+ניתן לנהל או לבטל דרך **הגדרות ← השם שלכם ← מינויים** באייפון. מחיקת האפליקציה או חשבון Master 1000 אינה מבטלת מנוי Apple. ניתן להשתמש ב‑**Restore Purchases** לשחזור רכישה מתאימה.
 
 Lifetime Access היא רכישה חד‑פעמית שאינה מתחדשת, למשך החיים המסחרי הנתמך של שירות Master 1000 ובכפוף לתקנון.
 
