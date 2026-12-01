@@ -9,7 +9,7 @@ suggested_route: "/privacy"
 
 # Privacy Policy — Master 1000
 
-**Effective date and last updated:** November 29, 2026
+**Effective date and last updated:** November 30, 2026
 
 This Privacy Policy explains how **Master 1000 — Learn any language, fast!** (“**Master 1000**,” the “**App**,” “**we**,” “**us**,” or “**our**”) collects, uses, stores, discloses, and protects personal information when you use our mobile application, website, support channels, and related services (collectively, the “**Services**”).
 
@@ -92,7 +92,7 @@ When you use Master 1000 as a guest, the App creates an anonymous Supabase authe
 
 Guest learning data — such as per-sentence progress and review schedule, XP, streaks and streak freezes, daily activity, certificates, native and target language, learning settings and Premium status — is stored on the device and also synchronized to our Supabase database, linked to the anonymous user ID, so it can be carried over to a registered account if you create one. A guest account cannot be recovered after the App is deleted or reinstalled.
 
-When you create an account, the progress on this phone moves to the new account. The earlier guest account and its server copy are not merged into it and are not removed when you later delete the new account; email us and we will delete them. Signing out of a guest account erases only the phone’s copy; to delete the server copy too, use Profile → Settings → Delete account before signing out.
+When you create an account, the progress on this phone moves to the new account. From App version 1.0.6, the earlier guest account and its server copy are then deleted automatically (if the phone is offline at that moment, they remain; email us and we will delete them). With earlier versions they are not removed; email us and we will delete them. From App version 1.0.6, choosing “Erase and sign out” as a guest deletes the guest account and its server copy as well as the phone’s copy; with earlier versions it erased only the phone’s copy.
 
 If a guest uses online Speak mode, we may process and store speaking-attempt records and technical or rate-limit records linked to the anonymous user ID, as described in Section 3.5.
 
@@ -188,7 +188,7 @@ To check whether Premium is active, the RevenueCat software in the App contacts 
 
 Reminders are local notifications that the App schedules on your device; we do not collect a push token. The reminder schedule stays on your device. Whether practice reminders are switched on is saved with your learning settings and synced to your account, so it carries over to a new phone. The App may first turn on quiet (provisional) notifications without showing a permission prompt; these appear only in Notification Center until you allow full notifications.
 
-We currently use reminders for optional daily practice reminders and for one reminder before an eligible free trial ends. If first-party analytics is enabled, opening a reminder is recorded as an analytics event.
+We currently use reminders for optional daily practice reminders, for one reminder before an eligible free trial ends (from App version 1.0.6 it states the price that will be charged and the cancellation deadline, when the App Store has provided the price) and, from App version 1.0.6, for yearly subscriptions where the law requires it (Israel and the United States, as determined from your device’s region or time zone), one reminder about 35 days before each renewal stating the renewal date, the price and how to cancel. Reminders about a charge are not turned off by the practice-reminder setting, but need notification permission on your device. If first-party analytics is enabled, opening a reminder is recorded as an analytics event.
 
 You can turn practice reminders off at any time in the App. The single reminder before a free trial ends stays on unless you turn off notifications for Master 1000 in your device settings.
 
@@ -213,6 +213,10 @@ We use this information to understand how the App is used, evaluate functionalit
 We do not send these analytics events to a third-party advertising or analytics provider, and we do not use them for advertising or cross-app tracking.
 
 You can disable first-party analytics at any time in Settings; the setting applies to the device where you change it. After analytics is disabled, new analytics events will not be uploaded. Events generated while offline may be buffered locally and uploaded when connectivity returns if analytics remains enabled.
+
+From App version 1.0.6, if your device’s region is set to a country of the European Economic Area, first-party analytics is off until you agree to it: the App asks once, after your first lesson, and before you agree it neither stores the analytics device identifier nor sends analytics events or error reports. You can withdraw your agreement at any time in Settings. Outside the European Economic Area, first-party analytics is on unless you turn it off.
+
+From App version 1.0.6, signing out deletes the analytics device identifier and any unsent analytics events from the device.
 
 We may also process authentication and security records and the technical or error information described in Section 3.5 as necessary to operate, troubleshoot and protect the Services.
 
@@ -282,7 +286,7 @@ Where GDPR or UK GDPR applies, we rely on the following legal bases:
 | Operate, secure and control use of speech-processing services | Provider usage records, request counts, processed audio duration, errors and technical records | Legitimate interests in service integrity, abuse prevention, troubleshooting, security and cost control |
 | Process and restore purchases | Receipt, product, entitlement and status | Performance of a contract; legal obligations; legitimate interests in fraud prevention |
 | Send optional reminders | Reminder on/off setting (synced with your learning settings); reminder schedule kept on your device | Performance of a contract; you can turn reminders off at any time |
-| Understand product usage and improve the Services | First-party analytics events, generated device ID, user ID where applicable and product-interaction properties | Our legitimate interests in understanding feature usage and improving the Services, subject to necessity and balancing against your rights and interests. You may object to this processing at any time by turning off analytics in Settings |
+| Understand product usage and improve the Services | First-party analytics events, generated device ID, user ID where applicable and product-interaction properties | Our legitimate interests in understanding feature usage and improving the Services, subject to necessity and balancing against your rights and interests. You may object to this processing at any time by turning off analytics in Settings. In the European Economic Area, from App version 1.0.6: your consent, which you can withdraw at any time in Settings |
 | Provide support | Contact details, messages and troubleshooting data | Performance of a contract; legitimate interests in customer service |
 | Protect the Services | Security logs, IP address where technically processed, identifiers and abuse signals | Legitimate interests in security, fraud prevention and service integrity; legal obligations |
 | Comply with law and enforce rights | Account, transaction, support and security records | Legal obligation; legitimate interests in legal claims and compliance |
