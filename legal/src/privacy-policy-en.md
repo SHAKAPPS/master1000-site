@@ -9,7 +9,7 @@ suggested_route: "/privacy"
 
 # Privacy Policy — Master 1000
 
-**Effective date and last updated:** November 30, 2026
+**Effective date and last updated:** December 6, 2026
 
 This Privacy Policy explains how **Master 1000 — Learn any language, fast!** (“**Master 1000**,” the “**App**,” “**we**,” “**us**,” or “**our**”) collects, uses, stores, discloses, and protects personal information when you use our mobile application, website, support channels, and related services (collectively, the “**Services**”).
 
@@ -62,7 +62,7 @@ Master 1000 is designed around data minimization:
 
 When you create a registered account, we may collect:
 
-- your name (from Apple or Google, or the name you type when you sign up with an email code);
+- your name (from Apple or Google, the name you type when you sign up with an email code, or — from App version 1.0.6 — the first name you give in the App’s opening questions, which becomes your profile name when sign-in provides none);
 - email address;
 - internal account identifier;
 - selected interface language and target language;
@@ -92,7 +92,9 @@ When you use Master 1000 as a guest, the App creates an anonymous Supabase authe
 
 Guest learning data — such as per-sentence progress and review schedule, XP, streaks and streak freezes, daily activity, certificates, native and target language, learning settings and Premium status — is stored on the device and also synchronized to our Supabase database, linked to the anonymous user ID, so it can be carried over to a registered account if you create one. A guest account cannot be recovered after the App is deleted or reinstalled.
 
-When you create an account, the progress on this phone moves to the new account. From App version 1.0.6, the earlier guest account and its server copy are then deleted automatically (if the phone is offline at that moment, they remain; email us and we will delete them). With earlier versions they are not removed; email us and we will delete them. From App version 1.0.6, choosing “Erase and sign out” as a guest deletes the guest account and its server copy as well as the phone’s copy; with earlier versions it erased only the phone’s copy.
+When you create an account, the progress on this phone moves to the new account. From App version 1.0.6, the earlier guest account and its server copy are then deleted automatically (if the phone is offline at that moment, they remain; email us and we will delete them). With earlier versions they are not removed; email us and we will delete them. From App version 1.0.6, choosing “Erase and sign out” as a guest deletes the guest account and its server copy as well as the phone’s copy; with earlier versions it erased only the phone’s copy. When the earlier guest account is deleted after you create an account, its first-party analytics events (if analytics is enabled) may be kept with the App’s generated device identifier, no longer linked to the deleted guest ID; they are deleted with your account or after the period in Section 10.
+
+From App version 1.0.6, your first lesson can come before you create an account, as part of the App’s opening questions. If you use Speak mode in it, the App creates a temporary anonymous account in the same way as for a guest, only so that your speech can be checked (Section 3.5). When you then create an account or sign in, that temporary account and its server records are deleted automatically, as described above for a guest account. If you stop before creating an account, it is kept and deleted like a guest account (Section 10). If you give a first name in the opening questions and continue as a guest, it is saved as the guest’s profile name and synchronized with the guest data.
 
 If a guest uses online Speak mode, we may process and store speaking-attempt records and technical or rate-limit records linked to the anonymous user ID, as described in Section 3.5.
 
@@ -133,7 +135,7 @@ When you use Speak mode online:
 3. depending on the language and scoring mode, the recording is sent to one of the following providers (if a Premium pronunciation check hears nothing or fails, the same recording may also be sent to a transcription provider for a second check):
 
    - Microsoft Azure AI Speech, using a Microsoft Azure region in the European Union, for speech recognition and pronunciation assessment where supported; or
-   - Groq, using the whisper-large-v3-turbo speech-to-text service in the United States, or OpenAI, using the whisper-1 speech-to-text service in the United States, for speech transcription where Azure pronunciation assessment is not used;
+   - Groq, using the whisper-large-v3-turbo speech-to-text service in the United States, or OpenAI, using the whisper-1 speech-to-text service in the United States, for speech transcription where Azure pronunciation assessment is not used (if that service is temporarily unavailable, Microsoft Azure AI Speech may transcribe the recording instead);
 4. the processor returns a transcript and, where applicable, pronunciation and per-word scoring information; and
 5. Master 1000 stores the resulting speaking-attempt information described below.
 
@@ -189,6 +191,8 @@ To check whether Premium is active, the RevenueCat software in the App contacts 
 Reminders are local notifications that the App schedules on your device; we do not collect a push token. The reminder schedule stays on your device. Whether practice reminders are switched on is saved with your learning settings and synced to your account, so it carries over to a new phone. The App may first turn on quiet (provisional) notifications without showing a permission prompt; these appear only in Notification Center until you allow full notifications.
 
 We currently use reminders for optional daily practice reminders, for one reminder before an eligible free trial ends (from App version 1.0.6 it states the price that will be charged and the cancellation deadline, when the App Store has provided the price) and, from App version 1.0.6, for yearly subscriptions where the law requires it (Israel and the United States, as determined from your device’s region or time zone), one reminder about 35 days before each renewal stating the renewal date, the price and how to cancel. Reminders about a charge are not turned off by the practice-reminder setting, but need notification permission on your device. If first-party analytics is enabled, opening a reminder is recorded as an analytics event.
+
+From App version 1.0.6, the wording of a practice reminder may use your answers to the opening questions (for example, the month of your goal or the moment of the day you chose); this is done on your device.
 
 You can turn practice reminders off at any time in the App. The single reminder before a free trial ends stays on unless you turn off notifications for Master 1000 in your device settings.
 
@@ -324,7 +328,7 @@ We disclose personal information only as reasonably necessary for the following 
 | RevenueCat | Subscription entitlement and purchase-status management | App user identifier, receipt and purchase information, entitlement and subscription status, and technical device and request information (including IDFV and IP address) | United States |
 | Apple | Sign in with Apple, App Store billing, local notifications, speech recognition and text-to-speech functions | Apple account information authorized by you, purchase information and, when Apple speech recognition is used as the fallback, a voice recording, as applicable | Under Apple’s applicable terms and privacy documentation |
 | Google | Google Sign-In; our support mailbox (Gmail), provided under Google’s own terms | Google identifier, name and email address authorized by you; the name, email address and content of messages you send us | Under Google’s applicable terms and privacy documentation |
-| Microsoft Azure AI Speech | Online speech-to-text and pronunciation assessment for supported languages | Short transient voice recording, language/locale and request information; Azure returns transcript and pronunciation/scoring information | European Union |
+| Microsoft Azure AI Speech | Online speech-to-text and pronunciation assessment for supported languages, and transcription of a free check when Groq is unavailable | Short transient voice recording, language/locale and request information; Azure returns transcript and pronunciation/scoring information | European Union |
 | Groq | Online speech-to-text using whisper-large-v3-turbo | Short transient voice recording and related language/request information; Groq returns a transcript | United States |
 | OpenAI | Online speech-to-text using whisper-1 | Short transient voice recording and related language/request information; OpenAI returns a transcript | United States |
 | Render | Hosting our website | IP address and browser information in server logs when you visit the website | United States, with a global content-delivery network |
@@ -512,7 +516,7 @@ The App stores certain information locally on your device, including:
 - selected native and target languages;
 - App settings and preferences;
 - cached account information such as user ID, name, email address and guest status;
-- onboarding state;
+- onboarding state and, from App version 1.0.6, your answers to the opening questions (such as why you are learning, the month of your goal, what usually gets in the way, the moment of the day that suits you and whether you can speak aloud); they are used on the device to shape your plan, your reminders and how you answer at first, and are not uploaded — except your first name, if you give it (Section 3.1);
 - learning progress;
 - Premium and trial status;
 - paywall-display state and lesson counts;
