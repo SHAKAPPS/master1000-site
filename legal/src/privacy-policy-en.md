@@ -9,7 +9,7 @@ suggested_route: "/privacy"
 
 # Privacy Policy — Master 1000
 
-**Effective date and last updated:** December 6, 2026
+**Effective date and last updated:** December 17, 2026
 
 This Privacy Policy explains how **Master 1000 — Learn any language, fast!** (“**Master 1000**,” the “**App**,” “**we**,” “**us**,” or “**our**”) collects, uses, stores, discloses, and protects personal information when you use our mobile application, website, support channels, and related services (collectively, the “**Services**”).
 
@@ -190,7 +190,7 @@ To check whether Premium is active, the RevenueCat software in the App contacts 
 
 Reminders are local notifications that the App schedules on your device; we do not collect a push token. The reminder schedule stays on your device. Whether practice reminders are switched on is saved with your learning settings and synced to your account, so it carries over to a new phone. The App may first turn on quiet (provisional) notifications without showing a permission prompt; these appear only in Notification Center until you allow full notifications.
 
-We currently use reminders for optional daily practice reminders, for one reminder before an eligible free trial ends (from App version 1.0.6 it states the price that will be charged and the cancellation deadline, when the App Store has provided the price) and, from App version 1.0.6, for yearly subscriptions where the law requires it (Israel and the United States, as determined from your device’s region or time zone), one reminder about 35 days before each renewal stating the renewal date, the price and how to cancel. Reminders about a charge are not turned off by the practice-reminder setting, but need notification permission on your device. If first-party analytics is enabled, opening a reminder is recorded as an analytics event.
+We currently use reminders for optional daily practice reminders (from App version 1.0.9 some of them point to a short story episode in the language you learn), for one reminder before an eligible free trial ends (from App version 1.0.6 it states the price that will be charged and the cancellation deadline, when the App Store has provided the price) and, from App version 1.0.6, for yearly subscriptions where the law requires it (Israel and the United States, as determined from your device’s region or time zone), one reminder about 35 days before each renewal stating the renewal date, the price and how to cancel. Reminders about a charge are not turned off by the practice-reminder setting, but need notification permission on your device. If first-party analytics is enabled, opening a reminder is recorded as an analytics event.
 
 From App version 1.0.6, the wording of a practice reminder may use your answers to the opening questions (for example, the month of your goal or the moment of the day you chose); this is done on your device.
 
@@ -210,7 +210,7 @@ These records may include:
 - timestamp; and
 - event properties such as lesson mode, question counts, duration, correct and incorrect answer counts and the reason for an event.
 
-Events currently include App open and close, lesson start, lesson finish, lesson abandonment, hint use, recall-item results, notification opens and, from App version 1.0.6, error reports. When the App hits a software error, the report contains the screen where it happened, the error type and message, and the first lines of the technical error trace.
+Events currently include App open and close, lesson start, lesson finish, lesson abandonment, hint use, recall-item results, notification opens and, from App version 1.0.6, error reports. From App version 1.0.8 they also include watching an episode, its speaking test and its result. From App version 1.0.9 they also include: the screens you open; each step of the opening questions you reach and the time spent on it; your choices there, recorded as fixed answer options (such as why you are learning, what usually gets in the way, your pace and whether you want reminders) together with whether — not what — you gave a first name or a goal month; the sign-in method you try and whether it worked; viewing and closing the subscription screen, the plan you select and the result of a purchase or restore; your answer when the App asks to send reminders; whether notifications are allowed on your device and how many reminders are scheduled; and, inside lessons, the seconds spent on each sentence (identified by its number in the course), whether you spoke or tapped, the sentence on screen when you leave a lesson or send the App to the background during one and whether you return to it, and the local hour and day of the week a lesson starts. Your first name, the month you chose, your email address and anything you type are never part of these events. When the App hits a software error, the report contains the screen where it happened, the error type and message, and the first lines of the technical error trace.
 
 We use this information to understand how the App is used, evaluate functionality and improve the Services.
 
@@ -470,7 +470,7 @@ During the preceding 12 months, or as reasonably anticipated for initial operati
 |---|---|---|---|
 | Identifiers | Name, email address, internal user ID, Apple/Google provider identity, anonymous-account identifier, generated per-install device ID and authentication-related identifiers | Account creation, authentication, security, functionality and first-party analytics | Supabase; RevenueCat (user ID, IDFV); Apple or Google where their sign-in service is used |
 | Commercial information | App purchase, receipt, entitlement, subscription and trial status | Providing and managing paid access | Apple and RevenueCat |
-| Internet or other electronic activity | App open/close, lesson start/finish/abandon, hint use, recall results, notification opens, error reports, selected language, App version, interaction duration, question counts and correct/incorrect counts | First-party analytics, functionality and product improvement | Supabase |
+| Internet or other electronic activity | App open/close, screens opened, lesson start/finish/abandon, time spent on each sentence and where a lesson is left, episode views and tests, opening-question steps and fixed answer options, sign-in method and result, subscription-screen views, plan selection and purchase result, reminder-permission answers and notification status, hint use, recall results, notification opens, error reports, selected language, App version, interaction duration, question counts and correct/incorrect counts | First-party analytics, functionality and product improvement | Supabase |
 | Audio and related electronic information | A short voice recording used during an online Speak request; recording duration; resulting transcript; pronunciation, accuracy, fluency, completeness, prosody and per-word scores; technical audio diagnostics | Speech transcription, pronunciation assessment and operation of Speak mode | Supabase, Microsoft Azure AI Speech, Groq and/or OpenAI |
 | Learning and profile information | Native and target language, daily goal, settings, XP, streaks, progress, review schedule, lesson activity, certificates and scores | Providing and personalizing the learning service | Supabase |
 | Inferences relating to learning | Mastery state, review timing, learning-performance and pronunciation results derived from activity | Spaced repetition, personalization and Speak-mode feedback | Supabase |
@@ -516,7 +516,7 @@ The App stores certain information locally on your device, including:
 - selected native and target languages;
 - App settings and preferences;
 - cached account information such as user ID, name, email address and guest status;
-- onboarding state and, from App version 1.0.6, your answers to the opening questions (such as why you are learning, the month of your goal, what usually gets in the way, the moment of the day that suits you and whether you can speak aloud); they are used on the device to shape your plan, your reminders and how you answer at first, and are not uploaded — except your first name, if you give it (Section 3.1);
+- onboarding state and, from App version 1.0.6, your answers to the opening questions (such as why you are learning, the month of your goal, what usually gets in the way, the moment of the day that suits you and whether you can speak aloud); they are used on the device to shape your plan, your reminders and how you answer at first. They are not uploaded, except your first name if you give it (Section 3.1) and, from App version 1.0.9 and only if first-party analytics is enabled, your choices recorded as fixed answer options in an analytics event (Section 3.8);
 - learning progress;
 - Premium and trial status;
 - paywall-display state and lesson counts;
