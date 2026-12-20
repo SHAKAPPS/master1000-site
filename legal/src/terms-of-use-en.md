@@ -9,7 +9,7 @@ suggested_route: "/terms"
 
 # Terms of Use — Master 1000
 
-**Effective date and last updated:** November 29, 2026
+**Effective date and last updated:** December 17, 2026
 
 These Terms of Use (“**Terms**”) form a binding agreement between you and **Shaked Yizhak**, an Israeli sole trader trading as **Master 1000** (“**Master 1000**,” “**we**,” “**us**,” or “**our**”), regarding your access to and use of **Master 1000 — Learn any language, fast!**, our websites, content, subscriptions, and related services (collectively, the “**Services**”).
 
@@ -150,7 +150,7 @@ If you voluntarily provide product ideas or feedback, you agree that we may use 
 
 Speak mode allows you to practise pronunciation by recording a short spoken sentence.
 
-When Speak mode is used online, the recording is transmitted securely through our Supabase infrastructure to Microsoft Azure AI Speech, Groq or OpenAI, depending on the language and scoring mode, for transcription and/or pronunciation assessment.
+When Speak mode is used online, the recording is transmitted securely through our Supabase infrastructure to Microsoft Azure AI Speech, Groq, Cloudflare or OpenAI, depending on the language and scoring mode, for transcription and/or pronunciation assessment.
 
 The audio recording is processed for the request and is not retained by Master 1000 after processing.
 
@@ -286,7 +286,7 @@ The Services rely on third-party platforms and providers including:
 - Supabase for authentication, database services, Edge Functions and first-party analytics infrastructure;
 - RevenueCat for subscription entitlement management;
 - Microsoft Azure AI Speech for certain online speech-transcription and pronunciation-assessment requests; and
-- Groq and OpenAI for certain online speech-to-text requests.
+- Groq, Cloudflare and OpenAI for certain online speech-to-text requests.
 
 Your use of those services may also be subject to the applicable third party’s terms and privacy practices.
 
