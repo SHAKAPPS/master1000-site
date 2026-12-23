@@ -9,7 +9,7 @@ suggested_route: "/privacy"
 
 # Privacy Policy — Master 1000
 
-**Effective date and last updated:** December 20, 2026
+**Effective date and last updated:** December 23, 2026
 
 This Privacy Policy explains how **Master 1000 — Learn any language, fast!** (“**Master 1000**,” the “**App**,” “**we**,” “**us**,” or “**our**”) collects, uses, stores, discloses, and protects personal information when you use our mobile application, website, support channels, and related services (collectively, the “**Services**”).
 
@@ -224,6 +224,8 @@ From App version 1.0.6, signing out deletes the analytics device identifier and 
 
 We may also process authentication and security records and the technical or error information described in Section 3.5 as necessary to operate, troubleshoot and protect the Services.
 
+From App version 1.0.12, each time the App starts it asks Expo’s update service (EAS Update) whether a newer version of the App’s code is available and, if there is one, downloads it, so that fixes can reach you without a new App Store version. This request carries the App version, the platform, the identifiers of the App code currently installed and a random installation identifier created by the update component; like any internet request it also reveals your IP address. It contains no account, learning, speaking or analytics data. It is made whether or not first-party analytics is enabled, because it is needed to deliver and repair the App.
+
 We do not use a third-party crash-reporting SDK; the App’s error reports go only to our own Supabase database. If you have chosen in iOS to share analytics with app developers, Apple may also share crash logs with us under Apple’s terms.
 
 ### 3.9 Customer support and communications
@@ -332,6 +334,7 @@ We disclose personal information only as reasonably necessary for the following 
 | Groq | Online speech-to-text using whisper-large-v3-turbo | Short transient voice recording and related language/request information; Groq returns a transcript | United States |
 | Cloudflare (Workers AI) | Online speech-to-text using whisper-large-v3-turbo when Groq is temporarily unavailable; Cloudflare does not use the recording to train models | Short transient voice recording and related language/request information; Cloudflare returns a transcript | United States and other countries where Cloudflare operates |
 | OpenAI | Online speech-to-text using whisper-1 | Short transient voice recording and related language/request information; OpenAI returns a transcript | United States |
+| Expo (EAS Update) | From App version 1.0.12, checking at App start for a newer version of the App’s code and delivering it | IP address, a random installation identifier created by the update component, App version, platform and identifiers of the installed App code; no account, learning, speaking or analytics data | United States, with a global content-delivery network |
 | Render | Hosting our website | IP address and browser information in server logs when you visit the website | United States, with a global content-delivery network |
 
 We require processors acting on our instructions to protect personal information and process it only for authorized purposes, subject to applicable contractual and legal requirements.
@@ -370,7 +373,7 @@ Our primary Supabase project is configured in the European Union in eu-central-1
 
 Microsoft Azure AI Speech processing described in Section 3.5 is configured in a European Union region.
 
-Speech audio sent to Groq, Cloudflare or OpenAI for transcription may be processed in the United States (Cloudflare may also process it in other countries where it operates). RevenueCat processes subscription and related device information in the United States, and our website host, Render, may process website visitors’ technical information in the United States.
+Speech audio sent to Groq, Cloudflare or OpenAI for transcription may be processed in the United States (Cloudflare may also process it in other countries where it operates). RevenueCat processes subscription and related device information in the United States, our website host, Render, may process website visitors’ technical information in the United States, and Expo processes the technical information of the update check described in Section 3.8 in the United States and through its global content-delivery network.
 
 Where EEA or Swiss personal data is transferred to a recipient in the United States or another country outside the EEA or Switzerland, the transfer is protected by the European Commission’s Standard Contractual Clauses incorporated into the applicable Data Processing Addendum or, where applicable, by a valid adequacy decision.
 
@@ -522,6 +525,7 @@ The App stores certain information locally on your device, including:
 - Premium and trial status;
 - paywall-display state and lesson counts;
 - a generated per-install device identifier;
+- from App version 1.0.12, a random installation identifier created by the update component, sent only with the update check described in Section 3.8, and the downloaded App code;
 - analytics events temporarily buffered while offline;
 - from App version 1.0.10, the calendar date the App was first opened on the device and the date it was last opened, used to count days for analytics; and, from App version 1.0.10, the date the App version 1.0.10 or later was first opened on the device and which episodes you have opened, used only on the device to unlock free episodes day by day in your first 30 days;
 - from App version 1.0.10 and only if first-party analytics is enabled, a small record that the App is open on screen (the screen, the App version and the time), deleted when the App goes to the background, and the report of an error that closed the App; both are kept only until the App next starts;
